@@ -137,6 +137,16 @@ committed with. A template's `qixos.Switch` is the one its last switch installed
 change to the switch itself takes two applies to show: the first installs it and the
 second runs it.
 
+`test` also runs the suite with that core's `qixos-rebuild` first on `PATH`, since the
+admin's own comes from the admin's pin. A narrower run under `QIXCORE` needs the same by
+hand:
+
+```
+ssh qixos-admin-test.qube "cd qixos-community \
+  && nix build path:./qixos-core-under-test#qixos-rebuild -o /tmp/qixos-rebuild-under-test \
+  && PATH=/tmp/qixos-rebuild-under-test/bin:\$PATH ./users/op/tests/run <scenario>"
+```
+
 On the admin:
 
 ```
