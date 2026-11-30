@@ -7,8 +7,9 @@ disposable and written into the vault's worktree. Which flakes are left alone is
 qixos core's unit tests.
 
 It needs the qixos.RelockConfigVault and qixos.LockFlakes lines from the README's dom0
-setup; without them the relock exits 1, saying dom0 refused. It runs the qixos-rebuild on
-PATH, which needs `relock` (see QIXCORE in the README); without it the relock exits 2.
+setup. Without the first the relock exits 1 saying dom0 refused; without the second the
+vault's log says the disposable call failed with 126. It runs the qixos-rebuild on PATH,
+which needs `relock` (see QIXCORE in the README); without it the relock exits 2.
 
 usage: vault_relocks_live_flakes.py <vault> <outer-config>
 """
