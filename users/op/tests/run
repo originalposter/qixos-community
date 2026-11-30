@@ -7,7 +7,7 @@ scenario's `setup` is the outer config to apply before its tests run.
 Where a new test goes depends on whether apply is part of what it is testing. If it is,
 the test owns the apply and gets a scenario of its own with no setup, because running
 apply invalidates the fleet every other test in a scenario is reading. If it is not, the
-test joins a scenario with a setup and must not run `qixos-rebuild` itself.
+test joins a scenario with a setup and must not run `qixos-rebuild apply` itself.
 
 Applying a scenario removes the previous one's AppVMs, which is what keeps scenarios
 from depending on each other. Qubes without `deleteOnRemoval`, templates included,
@@ -129,14 +129,8 @@ def nube_tests(vm):
     if not harness.boot(vm):
         return False
 
-    # Wait for the AppVM's switch to its own configuration to finish, which ssh being up
-    # does not mean. Finished is `active` or `failed`. A template has no switch.
-    unit = "qixos-appvm-switch.service"
-    switched = (
-        "test -e /run/qubes/this-is-templatevm || "
-        f"systemctl show -p ActiveState --value {unit} | grep -qx -e active -e failed"
-    )
-    if not harness.wait_for(vm, switched, "the switch to its own configuration to finish"):
+    unit = harness.SWITCH_UNIT
+    if not harness.wait_for(vm, harness.SWITCHED, "the switch to its own configuration to finish"):
         return False
     if harness.ssh(vm, f"systemctl is-failed --quiet {unit}").returncode == 0:
         log = harness.ssh(vm, f"journalctl -b -u {unit} --no-pager -o cat | tail -n 5")
@@ -270,12 +264,26 @@ SCENARIOS = [
                 "test-smoke-downstream",
             )),
 
-            # Creates a disposable rather than reusing a nube, so it needs the third
-            # dom0 policy line. Last in the scenario because it is the only test here
-            # that does.
+            # The ones below start disposables, so they need the dom0 lines after the
+            # first two, and come last for it.
+            #
+            # Creates a disposable rather than reusing a nube, so it needs the third line.
             ("dispvm-boots-its-appvm-config", lambda: admin_test(
                 "./users/op/tests/admin/dispvm_boots_its_appvm_config.py",
                 "test-smoke-dvm",
+            )),
+            # Needs the fourth and fifth lines, and the network: the disposable the vault
+            # starts, from test-smoke-nube, fetches the fixture's input. Runs
+            # `qixos-rebuild relock`, which reads the outer config it is given and
+            # applies nothing.
+            ("vault-relocks-live-flakes", lambda: admin_test(
+                "./users/op/tests/admin/vault_relocks_live_flakes.py",
+                "test-smoke-config-vault",
+                f"{SMOKE_DIR}#relock",
+            )),
+            # Needs its own line, the admin calling the lock nube itself.
+            ("admin-relocks-a-local-flake", lambda: admin_test(
+                "./users/op/tests/admin/admin_relocks_a_local_flake.py",
             )),
         ],
     ),

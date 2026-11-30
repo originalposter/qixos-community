@@ -64,7 +64,7 @@ Four invariants hold this together:
 Where a new test goes depends on whether apply is part of what it tests. If it is, the test
 owns the apply and gets a scenario of its own with no setup, because running apply
 invalidates the fleet every other test in that scenario is reading. If it is not, it joins
-a scenario with a setup and must not run `qixos-rebuild` itself.
+a scenario with a setup and must not run `qixos-rebuild apply` itself.
 
 ### Isolation
 
@@ -92,14 +92,17 @@ so a harness anywhere else could not be pulled in by the module whose tests it c
 
 ## Setup: dom0 policy the tester must add
 
-Three lines no config in this repo can install for you, because dom0 policy is dom0's. Put
+Six lines no config in this repo can install for you, because dom0 policy is dom0's. Put
 them in `/etc/qubes/policy.d/56-qixos-test-ssh.policy`, after the `55-` file `install.sh`
 writes:
 
 ```
-qubes.Ssh     * qixos-dev-nube    qixos-admin-test                          allow
-qubes.Ssh     * qixos-admin-test  @tag:created-by-qixos-admin-test          allow
-qubes.VMShell * qixos-admin-test  @dispvm:@tag:created-by-qixos-admin-test  allow
+qubes.Ssh               * qixos-dev-nube           qixos-admin-test                          allow
+qubes.Ssh               * qixos-admin-test         @tag:created-by-qixos-admin-test          allow
+qubes.VMShell           * qixos-admin-test         @dispvm:@tag:created-by-qixos-admin-test  allow
+qixos.RelockConfigVault * qixos-admin-test         test-smoke-config-vault                   allow
+qixos.LockFlakes        * test-smoke-config-vault  @dispvm  allow target=@dispvm:test-smoke-nube
+qixos.LockFlakes        * qixos-admin-test         @dispvm  allow target=@dispvm:test-smoke-nube
 ```
 
 The first points *into* the test admin from an ordinary development nube, so driving the
@@ -113,6 +116,12 @@ The third is for `dispvm-boots-its-appvm-config`. A disposable is named when it 
 there is no `<name>.qube` to ssh to and a qrexec call is the only handle. The
 `@dispvm:@tag:` form bounds it to disposables based on a qube this admin made. It does not
 belong in the `55-` file: a production admin has no reason to start disposables.
+
+The fourth and fifth are for `vault-relocks-live-flakes`: the admin asking the vault
+to re-lock, and the vault having that done in a disposable. The sixth is for
+`admin-relocks-a-local-flake`, the admin calling the disposable itself. `test-smoke-nube`
+is the lock nube because it already has a netvm and `templateForDispvms`, so the suite
+builds nothing extra for it.
 
 ## Using it
 
@@ -136,6 +145,16 @@ checkout, and the next push without `QIXCORE` puts the nubes back on the pin the
 committed with. A template's `qixos.Switch` is the one its last switch installed, so a
 change to the switch itself takes two applies to show: the first installs it and the
 second runs it.
+
+`test` also runs the suite with that core's `qixos-rebuild` first on `PATH`, since the
+admin's own comes from the admin's pin. A narrower run under `QIXCORE` needs the same by
+hand:
+
+```
+ssh qixos-admin-test.qube "cd qixos-community \
+  && nix build path:./qixos-core-under-test#qixos-rebuild -o /tmp/qixos-rebuild-under-test \
+  && PATH=/tmp/qixos-rebuild-under-test/bin:\$PATH ./users/op/tests/run <scenario>"
+```
 
 On the admin:
 
@@ -168,7 +187,7 @@ nube lacks, such as power control or the admin API.
 Then, separately: is `qixos-rebuild apply` part of what you are testing? If it is, the test
 owns the apply and needs a scenario of its own with `setup=None`, because running apply
 invalidates the fleet every other test in a scenario is reading. If it is not, it joins a
-scenario that has a setup and must not call `qixos-rebuild` itself.
+scenario that has a setup and must not run `qixos-rebuild apply` itself.
 
 ### An admin test
 
@@ -355,9 +374,16 @@ The netvm is one by `providesNetwork` alone, with the plain smoke nube's inner c
 - `netvm-nube-serves-downstream` - a qube whose netvm is a nube resolves names and fetches through it, which it can only do once the nube's firewall daemon has applied that qube's rules, and loses the network when that daemon stops
 
 **disposable activation** (nube test, admin, `test-smoke-dvm`). Needs the third policy
-line, so it runs last.
+line, so it runs near the end, before the relock tests.
 
 - `dispvm-boots-its-appvm-config` - a disposable runs the configuration of the nube it was disposed from, not the template's, since its own generated name matches no config
+
+**relocks** (nube test, admin). Each needs its policy lines above, the network, since a
+disposable fetches the fixture's input, and a `qixos-rebuild` with `relock` (see `QIXCORE`
+above). They run last.
+
+- `vault-relocks-live-flakes` - `qixos-rebuild relock` re-locks a vault flake built from `refs/qixos/live`, read from the never-applied `relock` outer config in `outer-configs/smoke`
+- `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an outer config the test makes
 
 ### broken-appvm
 

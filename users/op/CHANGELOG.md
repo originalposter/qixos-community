@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### The config vault re-locks its flakes for `qixos-rebuild relock`
+`blueprints.config-vault` serves `qixos.RelockConfigVault`, which `qixos-rebuild relock`
+on the admin calls to re-lock the vault's flakes that nubes build from `refs/qixos/live`.
+The locks are fetched in a disposable and written into the worktree, uncommitted, so a push
+to the branch the vault has checked out is refused until they are committed or discarded
+there, as it is for any edit made in the vault. It needs the vault on a `qixCore` with
+`qixos-relock-tree`, and the two dom0 lines in the header of
+`modules/blueprints/config-vault/default.nix`.
+
 ### A Mullvad netvm
 `blueprints.mullvad-netvm` makes a nube with `providesNetwork = true` a netvm that sends
 the qubes behind it through Mullvad, using the Mullvad app's daemon. Log in once, with

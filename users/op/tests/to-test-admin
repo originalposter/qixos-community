@@ -169,6 +169,13 @@ case "$target" in
     ;;
   test)
     echo "running the suite..."
-    ssh_admin "cd $REMOTE && ./users/op/tests/run"
+    if [ -n "${QIXCORE:-}" ]; then
+      # The admin's own qixos-rebuild comes from the admin's own pin, so without this the
+      # core under test would reach the nubes but not the admin side of the suite.
+      ssh_admin "cd $REMOTE && nix build path:./$CORE_DIR#qixos-rebuild -o /tmp/qixos-rebuild-under-test \
+        && PATH=/tmp/qixos-rebuild-under-test/bin:\$PATH ./users/op/tests/run"
+    else
+      ssh_admin "cd $REMOTE && ./users/op/tests/run"
+    fi
     ;;
 esac

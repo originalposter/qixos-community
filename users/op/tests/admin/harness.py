@@ -22,6 +22,15 @@ DISPVM_DEADLINE = 300
 # Long enough for an AppVM's switch to its own closure, which starts after ssh is up.
 SWITCH_DEADLINE = 600
 
+# True in a nube once its switch to its own configuration has finished, which ssh being
+# up does not mean: until then it runs its template's closure, without the services its
+# own config adds. Finished is `active` or `failed`. A template has no switch.
+SWITCH_UNIT = "qixos-appvm-switch.service"
+SWITCHED = (
+    "test -e /run/qubes/this-is-templatevm || "
+    f"systemctl show -p ActiveState --value {SWITCH_UNIT} | grep -qx -e active -e failed"
+)
+
 # Long enough for a template's volumes to settle after it stops. An AppVM's root is a
 # snapshot of its template's, and qvm-check reports a template down before qubes has
 # finished committing that volume, so an AppVM starting in the gap is told the snapshot

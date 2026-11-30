@@ -1,7 +1,7 @@
 # A config vault: a nube serving git repos to other nubes, so a nube config can live on
 # this machine instead of on a forge, and can be edited here rather than in the admin.
 #
-# Two ways in, deliberately unequal.
+# Two ways in, deliberately unequal, and a third for the admin alone.
 #
 # - Push over the qixos.WriteConfigVault qrexec service, which takes the repository as
 #   its service argument and runs receive-pack on that one repository. There is no sshd
@@ -14,16 +14,26 @@
 #   a template has to fetch without holding a secret. Nothing the client sends decides
 #   which repository is served, so dom0 policy decides it: a line per repository, or `*`
 #   for all of them. qubes-git-client.nix is the other half and documents the policy.
+# - Relocks over qixos.RelockConfigVault, from `qixos-rebuild relock` on the admin,
+#   naming the repository and, on stdin, which of its flakes to re-lock in disposables.
+#   Two dom0 lines, the second naming a nube with a netvm and templateForDispvms for the
+#   disposables to come from:
+#
+#     qixos.RelockConfigVault * qixos-admin       config-vault-nube allow
+#     qixos.LockFlakes        * config-vault-nube @dispvm           allow target=@dispvm:<lock nube>
 #
 # The vault is more trusted than the qubes that pull from it and than the one that
-# pushes to it, and both halves above are what hold that order up. A pusher reaches only
+# pushes to it, and the services above are what hold that order up. A pusher reaches only
 # receive-pack and runs nothing here. A puller gets upload-pack on one repository, which
 # is reading, with one exception worth knowing: serving a repo that has a worktree
 # refreshes refs/qixos/live, so a fetch does make the vault write objects and move that
-# ref, though never to anything the puller chose.
+# ref, though never to anything the puller chose. A relock writes what a disposable
+# fetched from the internet, so it writes nothing but a flake.lock, and only in a
+# directory the admin named, inside the worktree.
 #
 # Two things follow. Nothing private goes in the directory that is not meant for every
-# qube allowed to read it, because reading is where a more trusted vault can still lose.
+# qube allowed to read it, because reading is where a more trusted vault can still lose,
+# and a relock sends a repo's whole live tree to disposables that have a network.
 # And this nube's own configuration must not come from the vault, or the order inverts,
 # since whoever pushes would then decide what the vault itself runs.
 #
@@ -46,8 +56,71 @@ let
 
   readName = "qixos.ReadConfigVault";
   writeName = "qixos.WriteConfigVault";
+  relockName = "qixos.RelockConfigVault";
 
-  # Anything a client chooses reaches these two scripts, so both validate before acting.
+  # SECURITY CRITICAL: anything a client chooses reaches the services below, so each
+  # validates before acting. The repository is the qrexec argument in all three, checked
+  # here: no slashes, no dots leading anywhere, nothing to escape ${dir} with.
+  checkRepoName = ''
+    repo=''${QREXEC_SERVICE_ARGUMENT:-}
+    case $repo in
+      "" | *[!a-zA-Z0-9._-]* | .* | *..*)
+        echo "not a repository name: $repo" >&2
+        exit 1
+        ;;
+    esac
+  '';
+
+  # The live ref: whatever is in a repo's worktree, as a commit, without touching the
+  # index or what `git status` says. Taken on every read and before every relock.
+  liveSnapshot = pkgs.writeShellApplication {
+    name = "config-vault-live-snapshot";
+    runtimeInputs = [ pkgs.git pkgs.coreutils ];
+    text = ''
+      worktree=$1
+      gitdir=$worktree/.git
+
+      # Built from a copy of the index, so an edit in progress is included and `add -A`
+      # below records into the copy, leaving the index the person editing uses alone.
+      # The copy is removed again when there is nothing to copy, because git rejects an
+      # empty index file but is happy to create a missing one, and a repo with no commit
+      # yet has no index.
+      index=$(mktemp)
+      if ! cp "$gitdir/index" "$index" 2>/dev/null; then
+        rm -f "$index"
+      fi
+      if GIT_INDEX_FILE=$index git -C "$worktree" add -A 2>/dev/null; then
+        tree=$(GIT_INDEX_FILE=$index git -C "$worktree" write-tree)
+        # --verify -q, because plain `rev-parse HEAD` prints the string "HEAD" on
+        # stdout when it cannot resolve it, and a repo with no commit yet would hand
+        # that back as though it were a sha.
+        head=$(git --git-dir="$gitdir" rev-parse --verify -q HEAD || true)
+
+        if [ -n "$head" ] && [ "$tree" = "$(git --git-dir="$gitdir" rev-parse --verify -q "HEAD^{tree}")" ]; then
+          # Nothing uncommitted, so the live ref is just the commit, and no object is
+          # made at all.
+          git --git-dir="$gitdir" update-ref refs/qixos/live "$head"
+        else
+          # Fixed dates, so one working tree is one commit however often it is
+          # fetched. A commit records when it was made, so taking the clock here would
+          # mint a new sha on every fetch, which a puller reads as a change: its lock
+          # would move and its rev would stop meaning anything. With the dates pinned,
+          # the sha is a function of the content and the parent, and a fetch that
+          # changes nothing changes nothing.
+          #
+          # A repo with no commit yet gets a snapshot with no parent, since someone
+          # who has not learned to commit is exactly who this is for.
+          set -- commit-tree "$tree" -m "live tree"
+          if [ -n "$head" ]; then set -- "$@" -p "$head"; fi
+          live=$(GIT_AUTHOR_DATE="@0 +0000" GIT_COMMITTER_DATE="@0 +0000" \
+            git --git-dir="$gitdir" -c user.name=config-vault \
+            -c user.email=config-vault@invalid "$@")
+          git --git-dir="$gitdir" update-ref refs/qixos/live "$live"
+        fi
+      fi
+      rm -f "$index"
+    '';
+  };
 
   # The read side. The repository is the qrexec argument, and nothing else is taken from
   # the caller, which is the point: a client cannot ask for a path, only for a name.
@@ -74,59 +147,11 @@ let
     name = readName;
     runtimeInputs = [ pkgs.git pkgs.coreutils ];
     text = ''
-      repo=''${QREXEC_SERVICE_ARGUMENT:-}
-
-      # No slashes, no dots leading anywhere, nothing to escape ${dir} with.
-      case $repo in
-        "" | *[!a-zA-Z0-9._-]* | .* | *..*)
-          echo "not a repository name: $repo" >&2
-          exit 1
-          ;;
-      esac
+      ${checkRepoName}
 
       if [ -d "${dir}/$repo/.git" ]; then
         gitdir=${dir}/$repo/.git
-        # The live ref: whatever is in the worktree, as a commit, without touching the
-        # index or what `git status` says. Built from a copy of the index so an edit in
-        # progress is included and the person editing sees nothing change.
-        # A copy of their index, so `add -A` below records into that and leaves the
-        # index the person is using alone. Removed again when there is nothing to copy,
-        # because git rejects an empty index file but is happy to create a missing one,
-        # and a repo with no commit yet has no index.
-        index=$(mktemp)
-        if ! cp "$gitdir/index" "$index" 2>/dev/null; then
-          rm -f "$index"
-        fi
-        if GIT_INDEX_FILE=$index git -C "${dir}/$repo" add -A 2>/dev/null; then
-          tree=$(GIT_INDEX_FILE=$index git -C "${dir}/$repo" write-tree)
-          # --verify -q, because plain `rev-parse HEAD` prints the string "HEAD" on
-          # stdout when it cannot resolve it, and a repo with no commit yet would hand
-          # that back as though it were a sha.
-          head=$(git --git-dir="$gitdir" rev-parse --verify -q HEAD || true)
-
-          if [ -n "$head" ] && [ "$tree" = "$(git --git-dir="$gitdir" rev-parse --verify -q "HEAD^{tree}")" ]; then
-            # Nothing uncommitted, so the live ref is just the commit, and no object is
-            # made at all.
-            git --git-dir="$gitdir" update-ref refs/qixos/live "$head"
-          else
-            # Fixed dates, so one working tree is one commit however often it is
-            # fetched. A commit records when it was made, so taking the clock here would
-            # mint a new sha on every fetch, which a puller reads as a change: its lock
-            # would move and its rev would stop meaning anything. With the dates pinned,
-            # the sha is a function of the content and the parent, and a fetch that
-            # changes nothing changes nothing.
-            #
-            # A repo with no commit yet gets a snapshot with no parent, since someone
-            # who has not learned to commit is exactly who this is for.
-            set -- commit-tree "$tree" -m "live tree"
-            if [ -n "$head" ]; then set -- "$@" -p "$head"; fi
-            live=$(GIT_AUTHOR_DATE="@0 +0000" GIT_COMMITTER_DATE="@0 +0000" \
-              git --git-dir="$gitdir" -c user.name=config-vault \
-              -c user.email=config-vault@invalid "$@")
-            git --git-dir="$gitdir" update-ref refs/qixos/live "$live"
-          fi
-        fi
-        rm -f "$index"
+        ${liveSnapshot}/bin/config-vault-live-snapshot "${dir}/$repo"
       elif [ -d "${dir}/$repo.git" ]; then
         gitdir=${dir}/$repo.git
       else
@@ -152,14 +177,7 @@ let
     name = writeName;
     runtimeInputs = [ pkgs.git pkgs.coreutils ];
     text = ''
-      repo=''${QREXEC_SERVICE_ARGUMENT:-}
-
-      case $repo in
-        "" | *[!a-zA-Z0-9._-]* | .* | *..*)
-          echo "not a repository name: $repo" >&2
-          exit 1
-          ;;
-      esac
+      ${checkRepoName}
 
       if [ -d "${dir}/$repo/.git" ]; then
         gitdir=${dir}/$repo/.git
@@ -180,9 +198,52 @@ let
     '';
   };
 
+  # Relocking: qixos-relock-tree, from qixos core, re-locks the live snapshot's flakes in
+  # disposables and writes the locks into the worktree. Only a repo with a worktree,
+  # since nothing else has a live ref.
+  #
+  # The locks are left uncommitted, like any edit made here, so a push to the checked-out
+  # branch is refused until someone commits or discards them. git archive applies
+  # export-ignore and export-subst, which nix's fetch does not, so a repo using those is
+  # re-locked from a tree that differs from the one templates build.
+  relockService = pkgs.writeShellApplication {
+    name = relockName;
+    runtimeInputs = [ pkgs.git pkgs.coreutils pkgs.qubes-core-qrexec pkgs.qixos-switch ];
+    text = ''
+      ${checkRepoName}
+
+      # The log the admin names when a relock fails, since it hears only the exit
+      # status. Must match RELOCK_LOG in qixos core's relock.py. The run before is kept
+      # beside it as .prev.
+      log=/home/${user}/.local/state/qixos/relock-$repo.log
+      mkdir -p "$(dirname "$log")"
+      if [ -e "$log" ]; then mv -f "$log" "$log.prev"; fi
+      exec 2>"$log"
+
+      if [ ! -d "${dir}/$repo/.git" ]; then
+        echo "no repository with a worktree: $repo" >&2
+        exit 1
+      fi
+
+      # SECURITY CRITICAL: either could be a symlink leading out of ${dir}.
+      for path in "${dir}/$repo" "${dir}/$repo/.git"; do
+        case $(realpath "$path") in
+          ${dir}/*) ;;
+          *) echo "refusing a repository outside ${dir}" >&2; exit 1 ;;
+        esac
+      done
+
+      ${liveSnapshot}/bin/config-vault-live-snapshot "${dir}/$repo"
+      work=$(mktemp -d)
+      trap 'rm -rf "$work"' EXIT
+      git -C "${dir}/$repo" archive --format=tar -o "$work/tree.tar" refs/qixos/live
+      qixos-relock-tree "$work/tree.tar" "${dir}/$repo"
+    '';
+  };
+
   # qrexec runs a service as `user` unless the dom0 line says otherwise, which is the
   # account owning the repos, so the default is already right. Pinned anyway: a policy
-  # line carrying `user=root` would have either service writing root-owned objects into
+  # line carrying `user=root` would have any of them writing root-owned objects into
   # someone's home, which is too quiet a way to break a vault for a default to be all
   # that stands in the way.
   rpcConfig = pkgs.writeText "config-vault-rpc-config" ''
@@ -195,6 +256,8 @@ let
     cp ${writeService}/bin/${writeName} $out/etc/qubes-rpc/${writeName}
     cp ${rpcConfig} $out/etc/qubes/rpc-config/${readName}
     cp ${rpcConfig} $out/etc/qubes/rpc-config/${writeName}
+    cp ${relockService}/bin/${relockName} $out/etc/qubes-rpc/${relockName}
+    cp ${rpcConfig} $out/etc/qubes/rpc-config/${relockName}
   '';
 
   # Runs instead of what `updateInstead` would do, with the pushed commit in $1, so the
