@@ -309,5 +309,19 @@
             };
           };
         };
+
+    # Never applied. `smoke/vault-relocks-live-flakes` runs `qixos-rebuild relock`
+    # on it, and the url names the fixture repo that test makes in the vault.
+    qixosConfigurations.relock = {
+      managementTag = "created-by-${adminName}";
+      baseTemplate = "${adminName}-base-template";
+      standaloneNubes."${prefix}relock" = {
+        properties.label = "red";
+        remoteFlake = {
+          url = "git+ssh://${prefix}config-vault.qube/relock-fixture?ref=refs/qixos/live&dir=live";
+          output = "unused";
+        };
+      };
+    };
   };
 }
