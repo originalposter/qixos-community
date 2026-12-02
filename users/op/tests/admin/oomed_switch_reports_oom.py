@@ -69,12 +69,19 @@ def main(argv):
 
     if OOM_MESSAGE.search(output) is not None:
         # The kill must not take the qrexec agent with it, or the next switch fails on a
-        # broken pipe. --no-autostart, so a halted template is not booted into a fresh
-        # agent.
-        reachable = subprocess.run(
-            ["qvm-run", "--no-autostart", "-p", template, "true"],
-            capture_output=True, text=True,
-        )
+        # broken pipe. Checked over ssh, which is the qrexec call dom0 policy grants the
+        # admin into test nubes: qubes.VMShell, what `qvm-run -p` makes, is granted into
+        # disposables only and refused here. qubes.Ssh is handled by the same agent, so a
+        # dead agent fails it too. qrexec would boot a halted template for it, though,
+        # and a fresh agent would pass, so the template has to be seen running first.
+        if not harness.is_running(template):
+            print(
+                f"the switch on {template} named the out-of-memory kill, but {template} "
+                f"is no longer running",
+                file=sys.stderr,
+            )
+            return 1
+        reachable = harness.ssh(template, "true")
         if reachable.returncode != 0:
             print(
                 f"the switch on {template} named the out-of-memory kill, but {template} "
