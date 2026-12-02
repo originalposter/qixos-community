@@ -1,0 +1,50 @@
+# Installed as /etc/xdg/alacritty/alacritty.toml. A ~/.config/alacritty/alacritty.toml
+# replaces this whole file rather than layering on it.
+
+# Programs in the terminal may not reach the clipboard: printed text could otherwise
+# plant a command for the next paste. Ctrl-Shift-C and Ctrl-Shift-V are unaffected.
+[terminal]
+osc52 = "Disabled"
+
+# Nothing in a nube launches a program from terminal output.
+[hints]
+enabled = []
+
+# Gruvbox dark. 15pt is 20px at 96 dpi.
+[font]
+size = 15
+
+[font.normal]
+family = "monospace"
+
+[window.padding]
+x = 2
+y = 2
+
+[colors.primary]
+background = "#282828"
+foreground = "#ebdbb2"
+
+[colors.cursor]
+cursor = "#e5c07b"
+text = "#282828"
+
+[colors.normal]
+black = "#282828"
+red = "#cc241d"
+green = "#98971a"
+yellow = "#d79921"
+blue = "#458588"
+magenta = "#b16286"
+cyan = "#689d6a"
+white = "#a89984"
+
+[colors.bright]
+black = "#928374"
+red = "#fb4934"
+green = "#b8bb26"
+yellow = "#fabd2f"
+blue = "#83a598"
+magenta = "#d3869b"
+cyan = "#8ec07c"
+white = "#ebdbb2"

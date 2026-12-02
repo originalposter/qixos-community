@@ -11,6 +11,16 @@ there, as it is for any edit made in the vault. It needs the vault on a `qixCore
 `qixos-relock-tree`, and the two dom0 lines in the header of
 `modules/blueprints/config-vault/default.nix`.
 
+### Alacritty replaces st in the basic template
+`blueprints.basic-template` installs alacritty instead of the patched st it built. The
+system-wide config, `/etc/xdg/alacritty/alacritty.toml`, keeps st's look and closes two
+things st left open: programs in the terminal cannot reach the clipboard through OSC 52
+escape sequences, and URL-looking text is no longer offered for opening with xdg-open. A
+`~/.config/alacritty/alacritty.toml` replaces that file entirely, so a personal config
+should start from a copy of it. Ctrl-Shift-C and Ctrl-Shift-V copy and paste as before.
+TERM is now `alacritty`; a remote host without that terminfo wants `TERM=xterm-256color`
+on the ssh command line. The `modules.st` module is gone.
+
 ### A Mullvad netvm
 `blueprints.mullvad-netvm` makes a nube with `providesNetwork = true` a netvm that sends
 the qubes behind it through Mullvad, using the Mullvad app's daemon. Log in once, with
