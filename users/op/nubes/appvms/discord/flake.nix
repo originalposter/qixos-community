@@ -22,7 +22,7 @@
 
   outputs = { self, qixCore, opQixCommunity, home-manager, ... }:
   {
-    qixosAppConfigurations.discord-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         # These belong at the nixos level rather than inside home-manager, because
         # useGlobalPkgs below makes home-manager reuse the nixos `pkgs`.

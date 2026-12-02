@@ -15,7 +15,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    qixosAppConfigurations.pgp-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         # This qube is the split-gpg *backend*: it holds the private keys and
         # serves crypto over qrexec. It must stay netvm = "none" in the outer

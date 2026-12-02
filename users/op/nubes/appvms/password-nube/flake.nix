@@ -15,7 +15,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    qixosAppConfigurations.password-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         opQixCommunity.nixosModules.modules.blueprints.password
         opQixCommunity.nixosModules.modules.backup.client
