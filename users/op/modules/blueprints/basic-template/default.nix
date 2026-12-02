@@ -6,12 +6,14 @@
     };
   };
 
-  imports = [ ../st ../qubes-git-client.nix ];
-  qixos-st.enable = true;
+  imports = [ ../../qubes-git-client.nix ];
 
   hardware.graphics.enable = true;
 
+  environment.etc."xdg/alacritty/alacritty.toml".source = ./alacritty.toml;
+
   environment.systemPackages = with pkgs; [
+    alacritty
     xfce4-terminal
     xterm
     neovim

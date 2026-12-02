@@ -71,7 +71,7 @@
       }
     '';
     shellAliases = {
-      here = "st </dev/null &>/dev/null & disown";
+      here = "alacritty </dev/null &>/dev/null & disown";
     };
   };
 
@@ -81,6 +81,15 @@
     settings = {
       git_branch.symbol = " ";
       directory.truncation_length = 3;
+      # Styles follow the cursor colour in the basic template's alacritty config.
+      directory.style = "bold #e5c07b";
+      git_branch.style = "#458588";
+      git_status.style = "#d5c4a1";
+      cmd_duration.style = "#d5c4a1";
+      character = {
+        success_symbol = "[❯](bold #e5c07b)";
+        error_symbol = "[❯](bold #fb4934)";
+      };
     };
   };
   
