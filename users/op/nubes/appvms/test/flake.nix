@@ -4,7 +4,7 @@
   '';
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -46,11 +46,6 @@
     };
 
     qixosAppConfigurations.test = qixCore.lib.mkNubeApp {
-      # Make a direct switch possible
-      directBuild = {
-        inherit nixpkgs;
-      };
-
       modules = [
         home-manager.nixosModules.home-manager
         {
@@ -88,6 +83,5 @@
     };
 
     nixosConfigurations.template = self.qixosTemplateConfigurations.test.nixosConfigurations.default;
-    nixosConfigurations.test = self.qixosAppConfigurations.test.nixosConfigurations.default;
   };
 }

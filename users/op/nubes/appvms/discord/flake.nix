@@ -4,7 +4,7 @@
     '';
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -20,13 +20,9 @@
     };
   };
 
-  outputs = { self, qixCore, opQixCommunity, nixpkgs, home-manager, ... }:
+  outputs = { self, qixCore, opQixCommunity, home-manager, ... }:
   {
     qixosAppConfigurations.discord-nube = qixCore.lib.mkNubeApp {
-      directBuild = {
-        inherit nixpkgs;
-      };
-
       modules = [
         # These belong at the nixos level rather than inside home-manager, because
         # useGlobalPkgs below makes home-manager reuse the nixos `pkgs`.
@@ -72,6 +68,5 @@
       ];
     };
 
-    nixosConfigurations.default = self.qixosAppConfigurations.discord-nube.nixosConfigurations.default;
   };
 }

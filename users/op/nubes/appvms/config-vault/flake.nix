@@ -5,8 +5,6 @@
   '';
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-
     opQixCommunity = {
       url = "path:../../../";
     };
