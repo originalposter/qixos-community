@@ -2,15 +2,15 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792502884,
-        "narHash": "sha256-ij8QUxzTOHovLrNOxVRx+RAhGQFOMsJbji0veiatH5k=",
-        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "lastModified": 1796121032,
+        "narHash": "sha256-CgIwfQ6j+Xac/dYMiXSuMpGYhOGUgSVWVs+FmYuG4Cg=",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1097682.02c087f3fe67/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.743.3fa8acbc070d/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.11",
         "type": "indirect"
       }
     },
@@ -62,11 +62,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796202299,
-        "narHash": "sha256-RDqvdXjsMXqpa+WXh29Vtou7Ibkxl6oGBc+g+l4COW8=",
+        "lastModified": 1796207858,
+        "narHash": "sha256-eMqUrUNB5XC/b4/qMjIk+hZps1pAy6LBrubbwavw7FU=",
         "ref": "unstable",
-        "rev": "493353f99e3db27a401df7a20ade794415b5fdc5",
-        "revCount": 108,
+        "rev": "af20d95d305abe4205c954a22c71cb22c602b40b",
+        "revCount": 110,
         "type": "git",
         "url": "https://github.com/originalposter/qixos"
       },

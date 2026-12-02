@@ -3,7 +3,7 @@
   Here I've put all of my stuff as flake in case I want to use it inside nix.
   '';
 
-  inputs.nixpkgs.url = "nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "nixpkgs/nixos-26.11";
   outputs = { self, nixpkgs, ... }: 
   let
     lib = nixpkgs.lib;
