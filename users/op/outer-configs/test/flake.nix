@@ -74,7 +74,7 @@
 
           remoteFlake = {
             url = "${repoPath}&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.discord-nube";
+            output = "qixosAppConfigurations.default";
           };
           deleteOnRemoval = true;
         };
