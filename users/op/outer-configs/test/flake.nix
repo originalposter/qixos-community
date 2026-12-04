@@ -6,7 +6,7 @@
   let
     prefix = "";
     suffix = "-nube";
-    branch = "refs/tags/v0.2.0";
+    branch = "unstable";
     adminName = "qixos-admin";
     repoPath = "git+https://github.com/originalposter/qixos-community?ref=${branch}";
   in {
@@ -74,7 +74,7 @@
 
           remoteFlake = {
             url = "${repoPath}&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.discord-nube";
+            output = "qixosAppConfigurations.default";
           };
           deleteOnRemoval = true;
         };

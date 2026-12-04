@@ -6,6 +6,7 @@
   let
     prefix = "";
     suffix = "-nube";
+    branch = "unstable";
   in {
     # qixosConfigurations describes the qubes part of the qixOS configuration.
     # It contains a set of nix qubes (nubes) clusters. Each cluster contains
@@ -34,7 +35,7 @@
             label = "black";
           };
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/templates/basic";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
             output = "qixosTemplateConfigurations.default";
           };
         };
@@ -46,7 +47,7 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/dev-nube";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/dev-nube";
             output = "qixosAppConfigurations.default";
           };
         };
@@ -58,8 +59,8 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/signal";
-            output = "qixosAppConfigurations.signal-nube";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/signal";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -70,7 +71,7 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/browser";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/browser";
             output = "qixosAppConfigurations.default";
           };
         };
@@ -83,7 +84,7 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/templates/basic";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
             output = "qixosTemplateConfigurations.default";
           };
         };
@@ -96,7 +97,7 @@
 
           localFlake = {
             path = "users/op/nubes/appvms/password-nube";
-            output = "qixosAppConfigurations.password-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -107,8 +108,8 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/pgp-nube";
-            output = "qixosAppConfigurations.pgp-nube";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/pgp-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -119,8 +120,8 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/split-ssh-nube";
-            output = "qixosAppConfigurations.split-ssh-nube";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/split-ssh-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -133,7 +134,7 @@
             label = "red";
           };
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/templates/basic";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
             output = "qixosTemplateConfigurations.default";
           };
         };
@@ -145,8 +146,8 @@
           };
 
           remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.discord-nube";
+            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/discord";
+            output = "qixosAppConfigurations.default";
           };
         };
       };
