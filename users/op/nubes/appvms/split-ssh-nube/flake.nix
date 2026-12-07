@@ -15,7 +15,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    qixosAppConfigurations.split-ssh-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         opQixCommunity.nixosModules.modules.qubes-split-ssh-server
         {

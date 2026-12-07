@@ -16,7 +16,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    qixosAppConfigurations.split-ssh-auto-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         # Every key here signs for whoever dom0 policy lets call qubes.SshAgent on this
         # nube, without asking, so keep only keys meant for that here, and the policy to

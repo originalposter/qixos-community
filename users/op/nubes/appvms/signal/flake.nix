@@ -15,7 +15,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    qixosAppConfigurations.signal-nube = qixCore.lib.mkNubeApp {
+    qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
         ({ pkgs, ... }: {
           environment.systemPackages = with pkgs; [signal-desktop];

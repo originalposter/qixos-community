@@ -168,7 +168,7 @@
 
           remoteFlake = {
             url = "git+ssh://config-vault-nube.qube/qixos-community?ref=refs/qixos/live&dir=users/op/nubes/appvms/signal";
-            output = "qixosAppConfigurations.signal-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -222,7 +222,7 @@
 
           remoteFlake = {
             url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/pgp-nube";
-            output = "qixosAppConfigurations.pgp-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -234,7 +234,7 @@
 
           remoteFlake = {
             url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/split-ssh-nube";
-            output = "qixosAppConfigurations.split-ssh-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -246,7 +246,7 @@
 
           remoteFlake = {
             url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/password-nube";
-            output = "qixosAppConfigurations.password-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
 
@@ -297,7 +297,7 @@
 
           remoteFlake = {
             url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.discord-nube";
+            output = "qixosAppConfigurations.default";
           };
         };
       };

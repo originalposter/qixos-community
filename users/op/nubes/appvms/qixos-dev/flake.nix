@@ -5,7 +5,7 @@
     '';
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -31,15 +31,9 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, nixvim, claude-code-third-party, opQixCommunity, qixCore, ... }:
+  outputs = { self, home-manager, nixvim, claude-code-third-party, opQixCommunity, qixCore, ... }:
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
-      # Direct build so this nube can be switched with nixos-rebuild while
-      # iterating, without going through a cluster apply.
-      directBuild = {
-        inherit nixpkgs;
-      };
-
       modules = [
         (opQixCommunity.nixosModules.modules.blueprints.dev-nube {
           inherit home-manager nixvim opQixCommunity;
@@ -79,7 +73,5 @@
         opQixCommunity.nixosModules.modules.blueprints.basic-template
       ];
     };
-
-    nixosConfigurations.default = self.qixosAppConfigurations.default.nixosConfigurations.default;
   };
 }

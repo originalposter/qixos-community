@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Bump nixpkgs and pin to 26.11 from unstable
+All nube configs bump their nixpkgs flake.lock and re-pin to follow nixpkgs version 26.11.
+
+### All nube config outputs are called default instead of having various different names
+Most nube configs named their outputs `default` but some had various custom names.
+We changed these to use `default` instead. This breaks realm configs if they use the old outputs.
+
 ### The config vault re-locks its flakes for `qixos-rebuild relock`
 `blueprints.config-vault` serves `qixos.RelockConfigVault`, which `qixos-rebuild relock`
 on the admin calls to re-lock the vault's flakes that nubes build from `refs/qixos/live`.
