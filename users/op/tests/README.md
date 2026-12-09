@@ -385,6 +385,19 @@ above). They run last.
 - `vault-relocks-live-flakes` - `qixos-rebuild relock` re-locks a vault flake built from `refs/qixos/live`, read from the never-applied `relock` outer config in `outer-configs/smoke`
 - `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an outer config the test makes
 
+### inline
+
+Fleet: `outer-configs/inline`, smoke's template and one AppVM, the cluster configured
+inline in the outer config. Its own scenario because a cluster is inline or built from
+flakes, not both. It runs right after smoke, whose template it takes over until the next
+apply of smoke, so that template already runs the core under test. Needs a qixos core
+that knows inline clusters, on the admin and on the template.
+
+- `inline-nube` (nube test, in-nube, `test-inline-nube`) - the AppVM boots and switches to
+  a configuration written in the outer config, and runs the shared in-nube tests
+- `inline-config-reaches-the-nube` - declared by that configuration with the file it
+  checks for
+
 ### broken-appvm
 
 Nube tests, admin. Its own scenario because it applies, and its apply is meant to fail.

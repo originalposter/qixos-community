@@ -187,6 +187,7 @@ def nube_tests(vm):
 
 SMOKE = "./users/op/tests/outer-configs/smoke#smoke"
 SMOKE_DIR = "./users/op/tests/outer-configs/smoke"
+INLINE = "./users/op/tests/outer-configs/inline#inline"
 
 SCENARIOS = [
     Scenario(
@@ -285,6 +286,17 @@ SCENARIOS = [
             ("admin-relocks-a-local-flake", lambda: admin_test(
                 "./users/op/tests/admin/admin_relocks_a_local_flake.py",
             )),
+        ],
+    ),
+
+    # A cluster configured inline, in the outer config, on smoke's template, which it takes
+    # over until the next apply of smoke. Its own scenario because a cluster cannot be both,
+    # and right after smoke so the template already runs the core under test.
+    Scenario(
+        name="inline",
+        setup=INLINE,
+        tests=[
+            ("inline-nube", lambda: nube_tests("test-inline-nube")),
         ],
     ),
 
