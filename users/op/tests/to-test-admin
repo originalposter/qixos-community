@@ -120,8 +120,8 @@ if [ -n "${QIXCORE:-}" ]; then
   if ! ssh_admin "set -e
     cd $REMOTE
     sed -i 's|url = \"git+https://github.com/originalposter/qixos?[^\"]*\";|url = \"path:../../../../../$CORE_DIR\";|' users/op/tests/nubes/*/flake.nix
-    # An outer config whose clusters are written inline names qixCore as a cluster input,
-    # which a path: url cannot be; a { path } is shipped with the cluster instead.
+    # An inline cluster names qixCore as a cluster input. A path: url means nothing on the
+    # template, so the input becomes a { path }, which is shipped with the cluster.
     sed -i 's|{ url = \"git+https://github.com/originalposter/qixos?[^\"]*\"; }|{ path = \"../../../../../$CORE_DIR\"; }|' users/op/tests/outer-configs/*/flake.nix
     git add -A
     for nube in users/op/tests/nubes/*/; do

@@ -17,11 +17,11 @@
     # The key nubes/smoke authorizes, so the runner reaches this nube the same way.
     adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGEbNDM5L7K4wY8CWsvY72UflD7k44Ym3C5uMy6ydBE qixos-admin-test";
 
-    # Written once, used as the qube's name and inside its configuration.
+    # This is written once and used both as the qube's name and inside its configuration.
     nubeName = "test-inline-nube";
 
-    # What nubes/smoke gives its template, so the shared template's system stays the
-    # same whichever of the two last switched it.
+    # These are the modules nubes/smoke gives its template. The shared template's system
+    # then stays the same whichever of the two scenarios last switched it.
     smoke = i: [
       i.community.nixosModules.modules.qubes-ssh-server
       {
@@ -41,8 +41,8 @@
 
       nubeClusters."test-smoke-template" = {
         inputs = {
-          # The nixpkgs nubes/smoke's lock pins, so the shared template holds one. Moves
-          # with it.
+          # This is the nixpkgs that nubes/smoke's lock pins, so the shared template holds
+          # one nixpkgs. Change it when that lock moves.
           nixpkgs = "https://releases.nixos.org/nixos/26.11/nixos-26.11.743.3fa8acbc070d/nixexprs.tar.zst";
           # QIXCORE=... ./to-test-admin points this at the core it ships.
           qixCore = { url = "git+https://github.com/originalposter/qixos?ref=unstable"; };
@@ -69,8 +69,8 @@
               ({ lib, pkgs, ... }: {
                 environment.etc."qixos-test/inline-config".text = nubeName;
 
-                # Declared here with what it checks for: this module is the inline
-                # configuration under test.
+                # The test is declared next to the file it checks for, because this module
+                # is the inline configuration under test.
                 qixosTests.tests.inline-config-reaches-the-nube = pkgs.writeShellApplication {
                   name = "inline-config-reaches-the-nube";
                   text = ''

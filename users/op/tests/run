@@ -289,9 +289,10 @@ SCENARIOS = [
         ],
     ),
 
-    # A cluster configured inline, in the outer config, on smoke's template, which it takes
-    # over until the next apply of smoke. Its own scenario because a cluster cannot be both,
-    # and right after smoke so the template already runs the core under test.
+    # A cluster configured inline in the outer config. It takes over smoke's template until
+    # the next apply of smoke. It is its own scenario because a cluster cannot be both inline
+    # and built from flakes. It runs right after smoke, so the template already runs the core
+    # under test.
     Scenario(
         name="inline",
         setup=INLINE,
