@@ -17,7 +17,8 @@ inline nube whose cluster inputs have those names, that is `specialArgs.inputs =
 
 The modules that were directly under `modules/` moved to `modules/features/`, so
 `modules.backup.client` is now `modules.features.backup.client`, and likewise for
-`qix-pw`, `evq` and the `qubes-*` modules. `blueprints` did not move.
+`qix-pw`, `evq` and the `qubes-*` modules. `blueprints.config-vault`, `blueprints.forgejo`
+and `blueprints.mullvad-netvm` moved there too and are now `features.<name>`.
 
 The flake's `nixosModules.modules` are paths to the modules instead of the imported files.
 
@@ -29,13 +30,13 @@ Most nube configs named their outputs `default` but some had various custom name
 We changed these to use `default` instead. This breaks realm configs if they use the old outputs.
 
 ### The config vault re-locks its flakes for `qixos-rebuild relock`
-`blueprints.config-vault` serves `qixos.RelockConfigVault`, which `qixos-rebuild relock`
+`features.config-vault` serves `qixos.RelockConfigVault`, which `qixos-rebuild relock`
 on the admin calls to re-lock the vault's flakes that nubes build from `refs/qixos/live`.
 The locks are fetched in a disposable and written into the worktree, uncommitted, so a push
 to the branch the vault has checked out is refused until they are committed or discarded
 there, as it is for any edit made in the vault. It needs the vault on a `qixCore` with
 `qixos-relock-tree`, and the two dom0 lines in the header of
-`modules/blueprints/config-vault/default.nix`.
+`modules/features/config-vault/default.nix`.
 
 ### Alacritty replaces st in the basic template
 `blueprints.basic-template` installs alacritty instead of the patched st it built. The
@@ -48,7 +49,7 @@ TERM is now `alacritty`; a remote host without that terminfo wants `TERM=xterm-2
 on the ssh command line. The `modules.st` module is gone.
 
 ### A Mullvad netvm
-`blueprints.mullvad-netvm` makes a nube with `providesNetwork = true` a netvm that sends
+`features.mullvad-netvm` makes a nube with `providesNetwork = true` a netvm that sends
 the qubes behind it through Mullvad, using the Mullvad app's daemon. Log in once, with
 `mullvad account login` or the GUI; the login and settings are kept in
 `/rw/qixos/mullvad-vpn`. Downstream qubes get nothing while the tunnel is down, whatever
@@ -84,14 +85,14 @@ split-ssh-nube and totp. All but the vaults, password-nube, pgp-nube, split-ssh-
 totp, back up on the timer; the vaults back up when `sudo qixos-backup-restic` is run in
 them. Each needs its password in `/rw/qixos/backup/env` and `sudo qixos-restore` run once
 before it can back up. `backup.key` puts `qixos-backup-key` in the password nube, which
-derives every nube's password from one passphrase. The header of `modules/backup/repo.nix`
+derives every nube's password from one passphrase. The header of `modules/features/backup/repo.nix`
 has the dom0 policy line. A nube does not back up until `sudo qixos-restore` has run in
 it, including a nube that has nothing to restore yet; `sudo qixos-restore --new` does the
 same, and refuses a repository that already has snapshots. A restore keeps files that
 changed since the backup and names them; `--overwrite` replaces them instead.
 
 ### A config vault serving git repos to other nubes
-`blueprints.config-vault` serves the repos under `~/config-vault` over the
+`features.config-vault` serves the repos under `~/config-vault` over the
 `qixos.ReadConfigVault` qrexec service, which takes the repository as its service
 argument. It creates none, so make them yourself:
 

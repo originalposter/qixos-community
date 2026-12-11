@@ -1,6 +1,6 @@
 {
   description = ''
-    review-nube: Forgejo. See modules/blueprints/forgejo.nix.
+    review-nube: Forgejo. See modules/features/forgejo.nix.
   '';
 
   inputs = {
@@ -29,7 +29,7 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.environments.review-nube
+        opQixCommunity.nixosModules.modules.environments.review
         {
           qubesSplitSsh.vault = "split-ssh-nube";
           qixosBackup.repoNube = "backup-repo-nube";

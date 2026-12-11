@@ -8,7 +8,7 @@
     ../blueprints/basic-template
   ];
   environment.systemPackages = with pkgs; [ brave ];
-  programs.firefox.enable = true;
+  programs.firefox.enable = lib.mkDefault true;
   qubesSplitSsh.enable = lib.mkDefault true;
   qixPwReceiver.enable = lib.mkDefault true;
   qixosBackup = { enable = lib.mkDefault true; automatic = lib.mkDefault true; };

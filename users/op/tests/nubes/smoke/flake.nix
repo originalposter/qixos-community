@@ -165,7 +165,7 @@
     # address, so it needs no client and no ConnectTCP policy.
     qixosAppConfigurations.configVault = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.blueprints.config-vault
+        opQixCommunity.nixosModules.modules.features.config-vault
 
         ({ pkgs, config, ... }: {
           # Stands in for the one-time `git init` a real vault gets, with a worktree

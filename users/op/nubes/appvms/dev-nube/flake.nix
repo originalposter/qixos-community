@@ -30,7 +30,7 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.environments.dev-nube
+        opQixCommunity.nixosModules.modules.environments.dev
         {
           qubesSplitSsh.vault = "split-ssh-nube";
           qixosBackup.repoNube = "backup-repo-nube";

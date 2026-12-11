@@ -1,4 +1,4 @@
-# Serves git repositories of configuration to other nubes. See ../blueprints/config-vault.
+# Serves git repositories of configuration to other nubes. See ../features/config-vault.
 # Set `qubesSplitSsh.vault` and `qixosBackup.repoNube`.
 #
 # dom0 policy, in a file under /etc/qubes/policy.d/. The realm reads, with the repository
@@ -13,7 +13,7 @@
 { lib, ... }:
 {
   imports = [
-    ../blueprints/config-vault
+    ../features/config-vault
     ../features/qubes-split-ssh-client.nix
     ../features/backup/client.nix
     ../blueprints/basic-template

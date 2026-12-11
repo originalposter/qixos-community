@@ -1,4 +1,4 @@
-# The nube QixOS is developed in: dev-llm-nube plus ssh to the test admin, a forwarded
+# The nube QixOS is developed in: the dev-llm environment plus ssh to the test admin, a forwarded
 # port to the review forge and split-gpg. Needs `inputs.home-manager`, `inputs.nixvim` and
 # `inputs.claude-code-third-party` in specialArgs. Set `qubesSplitSsh.vault`,
 # `qixosBackup.repoNube`, `qubes.gpgSplitClient.vaultName` and the forwards in

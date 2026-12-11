@@ -12,7 +12,7 @@
 { lib, ... }:
 {
   imports = [
-    ../blueprints/forgejo.nix
+    ../features/forgejo.nix
     ../blueprints/dev-nube
     ../blueprints/dev-lsp
     ../features/qubes-ssh-client.nix
@@ -24,7 +24,7 @@
   # checkout cannot run commands from its config.
   programs.git = {
     enable = true;
-    config.safe.bareRepository = "explicit";
+    config.safe.bareRepository = lib.mkDefault "explicit";
   };
   # Pushes to the config vault over ssh with a split-ssh key, hence the agent.
   qubesSshClient = { enable = lib.mkDefault true; useAgent = lib.mkDefault true; };

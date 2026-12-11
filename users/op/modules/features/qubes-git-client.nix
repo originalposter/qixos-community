@@ -1,6 +1,6 @@
 # Client half of fetching git from another qube. Teaches git that a host ending in
 # `.qube` is reached over qrexec, so `git+ssh://<qube>.qube/<repo>` fetches from the
-# config vault that blueprints/config-vault runs there.
+# config vault that config-vault runs there.
 #
 #   git clone git+ssh://config-vault-nube.qube/qixos-community
 #   git push  git+ssh://config-vault-nube.qube/qixos-community master

@@ -104,7 +104,7 @@ in
   # switch is never loaded.
   assertions = [{
     assertion = config.systemd.services.qixos-forwarding-gate.serviceConfig ? ExecStart;
-    message = "blueprints.mullvad-netvm needs a qixos core with network nubes, whose forwarding gate loads its kill switch";
+    message = "features.mullvad-netvm needs a qixos core with network nubes, whose forwarding gate loads its kill switch";
   }];
 
   # nft on the path, for reading this netvm's rules.

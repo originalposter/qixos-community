@@ -1,5 +1,5 @@
 # Forgejo for a qube with no network (netvm = "none"). Clients reach it through
-# ../features/qubes-tcp-forward.nix: http://localhost:3000, its ROOT_URL, and ssh on port 2222.
+# qubes-tcp-forward.nix: http://localhost:3000, its ROOT_URL, and ssh on port 2222.
 #
 # TODO: make these `setup.steps` once the setup module exists.
 #

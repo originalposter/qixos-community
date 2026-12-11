@@ -1,7 +1,7 @@
 {
   description = ''
     config-vault-nube: serves qixos-community to other nubes. See
-    modules/blueprints/config-vault.
+    modules/features/config-vault.
   '';
 
   inputs = {

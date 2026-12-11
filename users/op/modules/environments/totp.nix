@@ -26,7 +26,7 @@
     # there is no tty for a curses pinentry to draw in when this is driven from
     # a keybind or a bare session, and `pass otp` would fail with no visible
     # prompt.
-    pinentryPackage = pkgs.pinentry-qt;
+    pinentryPackage = lib.mkDefault pkgs.pinentry-qt;
   };
   qixosBackup.enable = lib.mkDefault true;
 }
