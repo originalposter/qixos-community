@@ -73,7 +73,7 @@ let
 in
 {
   imports = [
-    ../../tests/runner.nix
+    ../../../tests/runner.nix
     ./key-tests.nix
   ];
 

@@ -4,8 +4,8 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    ../evq/packages/qubes-gpg-split/server
-    ../backup/client.nix
+    ../features/evq/packages/qubes-gpg-split/server
+    ../features/backup/client.nix
     ../blueprints/basic-template
   ];
   qubes.gpgSplitServer.enable = lib.mkDefault true;

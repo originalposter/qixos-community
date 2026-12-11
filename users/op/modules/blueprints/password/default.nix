@@ -1,10 +1,10 @@
 # Password vault nube: a `pass` store, and the menu that hands a credential to another
-# qube. See ../../qix-pw/menu.nix for the dom0 policy this needs.
+# qube. See ../../features/qix-pw/menu.nix for the dom0 policy this needs.
 { pkgs, ... }:
 {
   imports = [
-    ../../qix-pw/menu.nix
-    ../../backup/key.nix
+    ../../features/qix-pw/menu.nix
+    ../../features/backup/key.nix
   ];
 
   qixPw.enable = true;

@@ -1,8 +1,8 @@
 The modules here come in three levels.
 
-- `modules/*.nix`, `backup/`, `qix-pw/`, `evq/`: one feature each, off until enabled.
-- `modules/blueprints/`: opinionated combinations of features.
-- `modules/environments/`: a whole nube's configuration. `nubes/` has a flake around each.
+- `features/`: one feature each, off until enabled.
+- `blueprints/`: opinionated combinations of features.
+- `environments/`: a whole nube's configuration. `nubes/` has a flake around each.
 
 An environment sets no qube properties and names no other nube. Its header says which
 options to set and which flake inputs it reads from `specialArgs.inputs`. They have to

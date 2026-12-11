@@ -60,7 +60,7 @@
           };
         }
 
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-client
+        opQixCommunity.nixosModules.modules.features.qubes-split-ssh-client
         { qubesSplitSsh = { enable = true; vault = "split-ssh-nube"; }; }
         ({ pkgs, ... }: {
           environment.systemPackages = with pkgs; [

@@ -15,6 +15,10 @@ inputs in `specialArgs.inputs`, under these names: `home-manager` and `nixvim` f
 inline nube whose cluster inputs have those names, that is `specialArgs.inputs = i`.
 `blueprints.dev-nube` no longer defaults `qubesSplitSsh.vault` to `split-ssh-nube`.
 
+The modules that were directly under `modules/` moved to `modules/features/`, so
+`modules.backup.client` is now `modules.features.backup.client`, and likewise for
+`qix-pw`, `evq` and the `qubes-*` modules. `blueprints` did not move.
+
 The flake's `nixosModules.modules` are paths to the modules instead of the imported files.
 
 ### Bump nixpkgs and pin to 26.11 from unstable

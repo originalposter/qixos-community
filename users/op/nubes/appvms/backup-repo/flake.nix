@@ -1,6 +1,6 @@
 {
   description = ''
-    backup-repo-nube: holds other nubes' restic repositories. See modules/backup/repo.nix.
+    backup-repo-nube: holds other nubes' restic repositories. See modules/features/backup/repo.nix.
   '';
 
   inputs = {

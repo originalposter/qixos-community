@@ -1,7 +1,7 @@
 # Matrix clients. Set `qixosBackup.repoNube`.
 { lib, pkgs, ... }:
 {
-  imports = [ ../qix-pw/receiver.nix ../backup/client.nix ../blueprints/basic-template ];
+  imports = [ ../features/qix-pw/receiver.nix ../features/backup/client.nix ../blueprints/basic-template ];
   environment.systemPackages = with pkgs; [ xdg-utils element-desktop iamb brave ];
   xdg.mime.defaultApplications = {
     "text/html" = "brave-browser.desktop";

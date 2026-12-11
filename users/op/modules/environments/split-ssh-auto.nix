@@ -3,7 +3,7 @@
 # the policy to the nubes that need them.
 { lib, ... }:
 {
-  imports = [ ../qubes-split-ssh-server.nix ../blueprints/basic-template ];
+  imports = [ ../features/qubes-split-ssh-server.nix ../blueprints/basic-template ];
   qubesSplitSshServer = {
     enable = lib.mkDefault true;
     keyDirs = lib.mkDefault [ ];

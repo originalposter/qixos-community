@@ -148,7 +148,7 @@ let
 in
 {
   imports = [
-    ../../tests/runner.nix
+    ../../../tests/runner.nix
     ./client-tests.nix
   ];
 

@@ -3,7 +3,7 @@
 # second factor. Set `qixosBackup.repoNube`.
 { lib, pkgs, ... }:
 {
-  imports = [ ../backup/client.nix ../blueprints/basic-template ];
+  imports = [ ../features/backup/client.nix ../blueprints/basic-template ];
   environment.systemPackages = with pkgs; [
     # Seeds live in a pass store, which is the same idiom and the same backup
     # path as the password nube. `pass otp <entry>` prints a code and

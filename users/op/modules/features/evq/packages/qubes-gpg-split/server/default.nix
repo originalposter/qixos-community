@@ -14,7 +14,7 @@ in
   # runner comes along because it is what declares the option the tests assign to, and
   # because a module cannot reach across a flake boundary to find it.
   imports = [
-    ../../../../../tests/runner.nix
+    ../../../../../../tests/runner.nix
     ./tests.nix
   ];
 

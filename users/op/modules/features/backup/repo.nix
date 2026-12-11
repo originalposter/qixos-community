@@ -90,7 +90,7 @@ let
 in
 {
   imports = [
-    ../../tests/runner.nix
+    ../../../tests/runner.nix
     ./repo-tests.nix
   ];
 

@@ -12,8 +12,8 @@
 {
   imports = [
     ../blueprints/qixos-admin.nix
-    ../qubes-ssh-server.nix
-    ../qubes-ssh-client.nix
+    ../features/qubes-ssh-server.nix
+    ../features/qubes-ssh-client.nix
     ../blueprints/basic-template
   ];
   environment.systemPackages = with pkgs; [ python3 ];

@@ -15,9 +15,9 @@
     ../blueprints/forgejo.nix
     ../blueprints/dev-nube
     ../blueprints/dev-lsp
-    ../qubes-ssh-client.nix
-    ../qix-pw/receiver.nix
-    ../backup/client.nix
+    ../features/qubes-ssh-client.nix
+    ../features/qix-pw/receiver.nix
+    ../features/backup/client.nix
     ../blueprints/basic-template
   ];
   # git ignores a bare repo it only found by searching, so one committed inside a

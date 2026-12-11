@@ -18,7 +18,7 @@ in
 {
   imports = [
     home-manager.nixosModules.home-manager
-    ../../qubes-split-ssh-client.nix
+    ../../features/qubes-split-ssh-client.nix
   ];
 
   qubesSplitSsh.enable = lib.mkDefault true;

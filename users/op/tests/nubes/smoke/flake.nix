@@ -32,7 +32,7 @@
     ];
 
     sshServer = [
-      opQixCommunity.nixosModules.modules.qubes-ssh-server
+      opQixCommunity.nixosModules.modules.features.qubes-ssh-server
       {
         qubesSshServer = {
           enable = true;
@@ -115,11 +115,11 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.qix-pw.receiver
+        opQixCommunity.nixosModules.modules.features.qix-pw.receiver
         # Both halves in one nube. They are not wired to each other: the menu's tests
         # stand in for qrexec rather than calling across, so this costs a build and
         # saves a second qube.
-        opQixCommunity.nixosModules.modules.qix-pw.menu
+        opQixCommunity.nixosModules.modules.features.qix-pw.menu
         {
           qixPw.enable = true;
         }
@@ -152,7 +152,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.evq.packages.qubes-gpg-split.server
+        opQixCommunity.nixosModules.modules.features.evq.packages.qubes-gpg-split.server
         ({ pkgs, ... }: {
           qubes.gpgSplitServer.enable = true;
 
@@ -226,9 +226,9 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.backup.client
-        opQixCommunity.nixosModules.modules.backup.repo
-        opQixCommunity.nixosModules.modules.backup.key
+        opQixCommunity.nixosModules.modules.features.backup.client
+        opQixCommunity.nixosModules.modules.features.backup.repo
+        opQixCommunity.nixosModules.modules.features.backup.key
         ({ pkgs, config, ... }: {
           qixosBackup.enable = true;
           qixosBackupRepo.enable = true;

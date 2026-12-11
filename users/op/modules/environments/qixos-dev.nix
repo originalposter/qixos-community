@@ -9,10 +9,10 @@
     ../blueprints/dev-nube
     ../blueprints/dev-lsp
     ../blueprints/llm-tools
-    ../qubes-ssh-client.nix
-    ../qubes-tcp-forward.nix
-    ../evq/packages/qubes-gpg-split/client
-    ../backup/client.nix
+    ../features/qubes-ssh-client.nix
+    ../features/qubes-tcp-forward.nix
+    ../features/evq/packages/qubes-gpg-split/client
+    ../features/backup/client.nix
     ../blueprints/basic-template
   ];
   qubesSshClient.enable = lib.mkDefault true;

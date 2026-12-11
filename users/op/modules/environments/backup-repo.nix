@@ -1,4 +1,4 @@
-# Holds other nubes' restic repositories. See ../backup/repo.nix. Set `qubesSplitSsh.vault`.
+# Holds other nubes' restic repositories. See ../features/backup/repo.nix. Set `qubesSplitSsh.vault`.
 #
 # dom0 policy, in a file under /etc/qubes/policy.d/, for the nubes that back up:
 #
@@ -14,7 +14,7 @@
 #   qubes.SshAgent * <this nube> <the unattended vault> allow
 { lib, ... }:
 {
-  imports = [ ../qubes-split-ssh-client.nix ../backup/repo.nix ../blueprints/basic-template ];
+  imports = [ ../features/qubes-split-ssh-client.nix ../features/backup/repo.nix ../blueprints/basic-template ];
   qubesSplitSsh.enable = lib.mkDefault true;
   qixosBackupRepo.enable = lib.mkDefault true;
 }

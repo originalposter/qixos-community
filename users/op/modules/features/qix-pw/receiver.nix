@@ -343,7 +343,7 @@ in
   # ever becomes its own flake, this module becomes a function of it, in the shape the
   # dev-nube and qixos-admin blueprints already use.
   imports = [
-    ../../tests/runner.nix
+    ../../../tests/runner.nix
     ./receiver-tests.nix
   ];
 

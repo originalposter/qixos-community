@@ -2,7 +2,7 @@
 # Set `qubesSplitSsh.vault` and `qixosBackup.repoNube`.
 #
 # dom0 policy, in a file under /etc/qubes/policy.d/. The realm reads, with the repository
-# as the argument, and the pusher is named. See ../qubes-git-client.nix.
+# as the argument, and the pusher is named. See ../features/qubes-git-client.nix.
 #
 #   qixos.ReadConfigVault  +qixos-community @tag:created-by-qixos-admin <this nube> allow
 #   qixos.WriteConfigVault +qixos-community <the pushing nube>          <this nube> ask
@@ -14,8 +14,8 @@
 {
   imports = [
     ../blueprints/config-vault
-    ../qubes-split-ssh-client.nix
-    ../backup/client.nix
+    ../features/qubes-split-ssh-client.nix
+    ../features/backup/client.nix
     ../blueprints/basic-template
   ];
   qubesSplitSsh.enable = lib.mkDefault true;

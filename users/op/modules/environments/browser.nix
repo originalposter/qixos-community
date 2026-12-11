@@ -2,9 +2,9 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    ../qubes-split-ssh-client.nix
-    ../qix-pw/receiver.nix
-    ../backup/client.nix
+    ../features/qubes-split-ssh-client.nix
+    ../features/qix-pw/receiver.nix
+    ../features/backup/client.nix
     ../blueprints/basic-template
   ];
   environment.systemPackages = with pkgs; [ brave ];
