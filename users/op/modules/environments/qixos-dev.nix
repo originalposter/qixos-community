@@ -6,14 +6,14 @@
 { lib, ... }:
 {
   imports = [
-    ../blueprints/dev-nube
-    ../blueprints/dev-lsp
-    ../blueprints/llm-tools
+    ../profiles/dev-nube
+    ../profiles/dev-lsp
+    ../profiles/llm-tools
     ../features/qubes-ssh-client.nix
     ../features/qubes-tcp-forward.nix
     ../features/evq/packages/qubes-gpg-split/client
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   qubesSshClient.enable = lib.mkDefault true;
   qubes.gpgSplitClient.enable = lib.mkDefault true;

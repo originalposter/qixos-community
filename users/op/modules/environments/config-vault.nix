@@ -16,7 +16,7 @@
     ../features/config-vault
     ../features/qubes-split-ssh-client.nix
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   qubesSplitSsh.enable = lib.mkDefault true;
   qixosBackup = { enable = lib.mkDefault true; automatic = lib.mkDefault true; };

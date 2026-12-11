@@ -13,12 +13,12 @@
 {
   imports = [
     ../features/forgejo.nix
-    ../blueprints/dev-nube
-    ../blueprints/dev-lsp
+    ../profiles/dev-nube
+    ../profiles/dev-lsp
     ../features/qubes-ssh-client.nix
     ../features/qix-pw/receiver.nix
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   # git ignores a bare repo it only found by searching, so one committed inside a
   # checkout cannot run commands from its config.

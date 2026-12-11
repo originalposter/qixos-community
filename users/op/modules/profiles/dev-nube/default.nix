@@ -5,7 +5,7 @@
 # in the nube's specialArgs, and `qubesSplitSsh.vault` set to the nube that holds the
 # ssh keys.
 #
-# LLM tooling lives in the llm-tools blueprint and language servers in the dev-lsp
+# LLM tooling lives in the llm-tools profile and language servers in the dev-lsp
 # module, each imported alongside this one by the nubes that want it.
 #
 # The home-manager layer here is op's personal configuration (git identity, nixvim,

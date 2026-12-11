@@ -8,17 +8,20 @@ inline nube can list directly. The nube flakes remain and wrap their environment
 environment names no other nube: set `qixosBackup.repoNube`, `qubesSplitSsh.vault` and the
 like beside it, as the nube flakes do.
 
-`blueprints.dev-nube`, `blueprints.llm-tools` and `blueprints.qixos-admin` are plain
+`profiles.dev-nube`, `profiles.llm-tools` and `profiles.qixos-admin` are plain
 modules now and are no longer called with flake inputs. A nube using them passes the
 inputs in `specialArgs.inputs`, under these names: `home-manager` and `nixvim` for
 `dev-nube`, `claude-code-third-party` for `llm-tools`, `qixCore` for `qixos-admin`. For an
 inline nube whose cluster inputs have those names, that is `specialArgs.inputs = i`.
-`blueprints.dev-nube` no longer defaults `qubesSplitSsh.vault` to `split-ssh-nube`.
+`profiles.dev-nube` no longer defaults `qubesSplitSsh.vault` to `split-ssh-nube`.
 
 The modules that were directly under `modules/` moved to `modules/features/`, so
 `modules.backup.client` is now `modules.features.backup.client`, and likewise for
-`qix-pw`, `evq` and the `qubes-*` modules. `blueprints.config-vault`, `blueprints.forgejo`
-and `blueprints.mullvad-netvm` moved there too and are now `features.<name>`.
+`qix-pw`, `evq` and the `qubes-*` modules. `config-vault`, `forgejo` and `mullvad-netvm`
+moved there too, out of what was `blueprints`, and are now `features.<name>`.
+
+`modules/blueprints` is now `modules/profiles`, so `modules.blueprints.<name>` is
+`modules.profiles.<name>`. The entries below use the new name.
 
 The flake's `nixosModules.modules` are paths to the modules instead of the imported files.
 
@@ -39,7 +42,7 @@ there, as it is for any edit made in the vault. It needs the vault on a `qixCore
 `modules/features/config-vault/default.nix`.
 
 ### Alacritty replaces st in the basic template
-`blueprints.basic-template` installs alacritty instead of the patched st it built. The
+`profiles.basic-template` installs alacritty instead of the patched st it built. The
 system-wide config, `/etc/xdg/alacritty/alacritty.toml`, keeps st's look and closes two
 things st left open: programs in the terminal cannot reach the clipboard through OSC 52
 escape sequences, and URL-looking text is no longer offered for opening with xdg-open. A
@@ -124,8 +127,8 @@ needs rather than the vault entire:
 
 `*` in place of `+qixos-community` covers every repository in the vault.
 
-### Language servers and LLM agents are separate from the dev-nube blueprint
-Import `blueprints.dev-lsp` and `blueprints.llm-tools` beside it; the agents' nube is now
+### Language servers and LLM agents are separate from the dev-nube profile
+Import `profiles.dev-lsp` and `profiles.llm-tools` beside it; the agents' nube is now
 `nubes/appvms/dev-llm-nube`. Adds Haskell, OCaml, Idris, Lean and Zig, and the agents
 herdr, paseo, pi, opencode and oh-my-pi. A template building a dev nube with both needs
 `volumes.root` above the 30 GiB default.

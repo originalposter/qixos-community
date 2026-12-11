@@ -1,4 +1,4 @@
-# LLM agents, kept apart from the dev-nube blueprint. Needs the claude-code-nix flake as
+# LLM agents, kept apart from the dev-nube profile. Needs the claude-code-nix flake as
 # `inputs.claude-code-third-party` in the nube's specialArgs.
 { lib, pkgs, inputs, ... }:
 {

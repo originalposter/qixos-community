@@ -5,7 +5,7 @@
     ../features/qubes-split-ssh-client.nix
     ../features/qix-pw/receiver.nix
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   environment.systemPackages = with pkgs; [ brave ];
   programs.firefox.enable = lib.mkDefault true;

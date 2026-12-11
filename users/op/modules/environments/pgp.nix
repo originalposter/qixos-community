@@ -6,7 +6,7 @@
   imports = [
     ../features/evq/packages/qubes-gpg-split/server
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   qubes.gpgSplitServer.enable = lib.mkDefault true;
   qubes.gpgSplitServer.pinentry = lib.mkDefault pkgs.pinentry-gnome3;

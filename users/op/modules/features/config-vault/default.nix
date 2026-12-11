@@ -130,7 +130,7 @@ let
   # below is what stands between a name and the rest of the filesystem.
   #
   # It runs as the account that owns the repos, with no containment, which is the one
-  # place this blueprint trades safety for simplicity: a bug in upload-pack reaches the
+  # place this module trades safety for simplicity: a bug in upload-pack reaches the
   # whole home rather than one directory. Wrapping the exec is a line and a dependency
   # when that trade stops looking good:
   #

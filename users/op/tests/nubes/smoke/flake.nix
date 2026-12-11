@@ -26,7 +26,7 @@
 
     # Enabled here rather than per config, so any smoke test nube can be asked for its tests.
     sharedModules = [
-      opQixCommunity.nixosModules.modules.blueprints.basic-template
+      opQixCommunity.nixosModules.modules.profiles.basic-template
       ../../in-nube
       { qixosTests.enable = true; }
     ];
@@ -169,7 +169,7 @@
 
         ({ pkgs, config, ... }: {
           # Stands in for the one-time `git init` a real vault gets, with a worktree
-          # because editing in place is the point of the vault. The blueprint
+          # because editing in place is the point of the vault. The profile
           # deliberately creates no repos, so the suite provides its own fixture, which
           # is what the in-nube tests fetch.
           systemd.services.test-config-vault-repo = {

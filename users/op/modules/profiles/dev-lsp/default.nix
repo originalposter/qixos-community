@@ -1,8 +1,8 @@
-# Language servers and editor integrations for the dev-nube blueprint, kept apart so a
+# Language servers and editor integrations for the dev-nube profile, kept apart so a
 # dev nube can go without them: a language server often runs code from the project it
 # opens (build scripts, proc macros, template haskell, lakefiles).
 #
-# Requires the dev-nube blueprint.
+# Requires the dev-nube profile.
 { config, lib, pkgs, ... }:
 let
   mkRaw = expr: { __raw = expr; };
@@ -39,7 +39,7 @@ in
           nixd.enable = true;
           bashls.enable = true;
 
-          # Haskell, with the blueprint's ghc.
+          # Haskell, with the profile's ghc.
           hls = {
             enable = true;
             installGhc = false;
@@ -176,7 +176,7 @@ in
   };
 
   # Every server above, also on PATH, to run it by hand; keep the names in step. Lean's
-  # comes with the blueprint's lean4.
+  # comes with the profile's lean4.
   environment.systemPackages =
     let servers = config.home-manager.users.user.programs.nixvim.plugins.lsp.servers;
     in map (name: servers.${name}.package) [

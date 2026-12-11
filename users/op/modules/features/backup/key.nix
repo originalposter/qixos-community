@@ -77,7 +77,7 @@ in
     ./key-tests.nix
   ];
 
-  # Fixed, so that a nube importing this both by path (the password blueprint does) and
+  # Fixed, so that a nube importing this both by path (the password profile does) and
   # through the flake's export gets it once instead of declaring its option twice.
   key = "qixos-backup-key";
 

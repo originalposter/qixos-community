@@ -2,9 +2,9 @@
 { lib, ... }:
 {
   imports = [
-    ../blueprints/qixos-admin.nix
+    ../profiles/qixos-admin.nix
     ../features/qubes-split-ssh-client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   qubesSplitSsh.enable = lib.mkDefault true;
 }

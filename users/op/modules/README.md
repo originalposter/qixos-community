@@ -1,7 +1,7 @@
 The modules here come in three levels.
 
 - `features/`: one feature each.
-- `blueprints/`: opinionated combinations of features.
+- `profiles/`: opinionated combinations of features.
 - `environments/`: a whole nube's configuration. `nubes/` has a flake around each.
 
 An environment sets no qube properties and names no other nube. Its header says which

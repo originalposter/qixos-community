@@ -30,7 +30,7 @@
           authorizedKeys = [ adminKey ];
         };
       }
-      i.community.nixosModules.modules.blueprints.basic-template
+      i.community.nixosModules.modules.profiles.basic-template
       "${i.community}/tests/in-nube"
       { qixosTests.enable = true; }
     ];

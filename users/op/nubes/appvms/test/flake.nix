@@ -23,7 +23,7 @@
   outputs = { self, nixpkgs, home-manager, opQixCommunity, qixCore, ... }:
   let
     sharedModules = [
-      opQixCommunity.nixosModules.modules.blueprints.basic-template
+      opQixCommunity.nixosModules.modules.profiles.basic-template
     ];
   in
   {

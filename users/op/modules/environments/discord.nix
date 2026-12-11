@@ -1,7 +1,7 @@
 # Discord clients. Needs `inputs.home-manager` in specialArgs.
 { lib, inputs, ... }:
 {
-  imports = [ inputs.home-manager.nixosModules.home-manager ../blueprints/basic-template ];
+  imports = [ inputs.home-manager.nixosModules.home-manager ../profiles/basic-template ];
 
   # These belong at the nixos level rather than inside home-manager, because
   # useGlobalPkgs below makes home-manager reuse the nixos `pkgs`.

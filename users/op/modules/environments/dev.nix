@@ -3,10 +3,10 @@
 { lib, ... }:
 {
   imports = [
-    ../blueprints/dev-nube
-    ../blueprints/dev-lsp
+    ../profiles/dev-nube
+    ../profiles/dev-lsp
     ../features/backup/client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   qixosBackup = { enable = lib.mkDefault true; automatic = lib.mkDefault true; };
 }

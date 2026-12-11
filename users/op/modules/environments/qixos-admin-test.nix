@@ -11,10 +11,10 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    ../blueprints/qixos-admin.nix
+    ../profiles/qixos-admin.nix
     ../features/qubes-ssh-server.nix
     ../features/qubes-ssh-client.nix
-    ../blueprints/basic-template
+    ../profiles/basic-template
   ];
   environment.systemPackages = with pkgs; [ python3 ];
   qubesSshServer.enable = lib.mkDefault true;

@@ -2,6 +2,6 @@
 # netvm of its own.
 { lib, ... }:
 {
-  imports = [ ../features/mullvad-netvm.nix ../blueprints/basic-template ];
+  imports = [ ../features/mullvad-netvm.nix ../profiles/basic-template ];
   services.mullvad-vpn.gui.enable = lib.mkDefault true;
 }

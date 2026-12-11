@@ -1,7 +1,7 @@
 # In-nube tests for the config vault. Pushing from another qube and surviving a reboot
 # are an admin test, tests/admin/config_vault_push_survives_reboot.py.
 #
-# The repo these use is a fixture the nube's own config creates, since the blueprint
+# The repo these use is a fixture the nube's own config creates, since the module
 # creates none. `repo` below is therefore the suite's name for it, not the module's.
 #
 # The qrexec hop is stood in for rather than made: each test points GIT_SSH_COMMAND at a

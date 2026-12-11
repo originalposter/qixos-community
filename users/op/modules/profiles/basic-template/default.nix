@@ -29,7 +29,7 @@
   # for it and a ProxyCommand is the only mechanism. Port 443 rather than 22
   # because the qubes updates proxy filters 22.
   #
-  # Matched on being a template, since this blueprint is shared with the AppVMs and
+  # Matched on being a template, since this profile is shared with the AppVMs and
   # dom0 grants qubes.UpdatesProxy to templates only. Unscoped, every AppVM sends its
   # ssh into a proxy that is not there. exec goes last so it only runs for these hosts.
   programs.ssh.extraConfig = ''
