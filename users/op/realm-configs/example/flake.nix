@@ -9,7 +9,18 @@
     # The -nube suffix lets me avoid confusion with regular non-QixOS qubes.
     suffix = "-nube";
 
-    communityRepoAppvmUrl = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/appvms/";
+    # The flake inputs the nubes are built from. `community` holds the environments the
+    # AppVMs use. `local` is this checkout, sent to the template on every switch, so an
+    # edit to it shows up without a push.
+    inputs = {
+      nixpkgs = "nixpkgs/nixos-26.11";
+      qixCore = "git+https://github.com/originalposter/qixos?ref=unstable";
+      community = "git+https://github.com/originalposter/qixos-community?ref=unstable&dir=users/op";
+      local = { path = "../.."; };
+    };
+
+    # The environments name no other nube, so the nubes they reach are named here.
+    names = { qubesSplitSsh.vault = "split-ssh-nube"; qixosBackup.repoNube = "backup-repo-nube"; };
 
     # I like to have a qixos-admin-test for testing things before I deploy them to my real system.
     # It is nice to be able to just change this one variable.
@@ -18,10 +29,9 @@
     # qixosConfigurations describes the qubes part of the qixOS configuration.
     # It contains a set of nix qubes (nubes) clusters. Each cluster contains
     # 1 template and a set of app VMs that depend on that template.
-    # This configuration only describes the VM specific parts of the nubes.
-    # It does not contain the configuration that is applied *inside* of the VM.
-    # That part is relegated to the configuration pointed to by the `flakeUrl`
-    # field of the cluster template.
+    # Each nube's `properties` describe the VM. Its `nube` is the configuration applied
+    # *inside* of the VM: a function from the cluster's `inputs` to NixOS modules, which
+    # only the template calls.
     qixosConfigurations.example = {
       # The qubes tag which signifies the qube is managed by the qixos-rebuild runner
       # recommended is `created-by-<qixos-rebuild runner name>` since this is automatically
@@ -37,15 +47,14 @@
 
       # In this config we just have 1 template which these nubes share.
       nubeClusters."${prefix}shared-template${suffix}" = {
+        inherit inputs;
+
         template = {
           properties = {
             label = "black";
           };
-          # A local template is useful because it lets you update nixpkgs locally by doing `nix flake update` in the template directory and re-deploying.
-          localFlake = {
-            path = "./users/op/nubes/templates/basic";
-            output = "qixosTemplateConfigurations.default";
-          };
+          # The template's configuration: a function from the cluster's inputs to NixOS modules.
+          nube = i: { modules = [ i.local.nixosModules.modules.profiles.basic-template ]; };
 
           deleteOnRemoval = true;
         };
@@ -55,10 +64,7 @@
             label = "green";
           };
 
-          remoteFlake = {
-            url = "${communityRepoAppvmUrl}browser";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = i: { modules = [ i.community.nixosModules.modules.environments.browser names ]; };
 
           # Switching to a config which does not contain a "${prefix}browser${suffix}" nube we will delete this nube.
           deleteOnRemoval = true;
@@ -69,10 +75,7 @@
             label = "blue";
           };
 
-          remoteFlake = {
-            url = "${communityRepoAppvmUrl}documents";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = i: { modules = [ i.community.nixosModules.modules.environments.documents names ]; };
           deleteOnRemoval = false;
         };
 

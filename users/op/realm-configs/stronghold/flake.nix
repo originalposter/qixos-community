@@ -10,15 +10,43 @@
   # qixosConfigurations describes the qubes part of the qixOS configuration.
   # It contains a set of nix qubes (nubes) clusters. Each cluster contains
   # 1 template and a set of app VMs that depend on that template.
-  # This configuration only describes the VM specific parts of the nubes.
-  # It does not contain the configuration that is applied *inside* of the VM.
-  # That part is relegated to the configuration pointed to by the `flakeUrl`
-  # field of the cluster template.
+  # Each nube's `properties` describe the VM. Its `nube` is the configuration applied
+  # *inside* of the VM: a function from the cluster's `inputs` to NixOS modules, which
+  # only the template calls.
   #
   # One definition, instantiated twice below: this machine, and a test copy owned by the
   # test admin. Everything that differs between them is an argument here, so the copy
   # cannot drift from the thing it is a copy of.
   mkStronghold = { prefix, adminName }:
+    let
+      name = n: "${prefix}${n}${suffix}";
+
+      # Written once, and used both as a qube's name and in the nubes that reach it.
+      splitSsh = name "split-ssh";
+      backupRepo = name "backup-repo";
+      pgp = name "pgp";
+      review = name "review";
+
+      # What every cluster's nubes are built from. A cluster adds what only it needs.
+      inputs = {
+        nixpkgs = "nixpkgs/nixos-26.11";
+        qixCore = "git+https://github.com/originalposter/qixos?ref=unstable";
+        community = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op";
+      };
+      # The config vault's working tree, read again on every switch.
+      live = "git+ssh://config-vault-nube.qube/qixos-community?ref=refs/qixos/live&dir=users/op";
+      # This checkout, sent to the template on every switch.
+      local = { path = "../.."; };
+
+      # A nube's configuration: one environment, taken from the cluster input `from`, and
+      # this realm's own values beside it.
+      env = from: environment: values: i: {
+        modules = [ i.${from}.nixosModules.modules.environments.${environment} values ];
+        specialArgs.inputs = i;
+      };
+      backedUp = { qixosBackup.repoNube = backupRepo; };
+      withVault = backedUp // { qubesSplitSsh.vault = splitSsh; };
+    in
     {
       # The qubes tag which signifies the qube is managed by the qixos-rebuild runner
       # recommended is `created-by-<qixos-rebuild runner name>` since this is automatically
@@ -34,16 +62,20 @@
 
       # Big nube cluster
       nubeClusters."${prefix}general${suffix}" = {
+        inputs = inputs // {
+          inherit local;
+          home-manager = "github:nix-community/home-manager";
+          nixvim = "github:nix-community/nixvim";
+          claude-code-third-party = "github:sadjow/claude-code-nix";
+        };
+
         template = {
           properties = {
             label = "black";
             maxmem = 14000;
           };
           volumes.root = "100 Gib";
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
-            output = "qixosTemplateConfigurations.default";
-          };
+          nube = i: { modules = [ i.community.nixosModules.modules.profiles.basic-template ]; };
         };
 
         appVms."${prefix}dev${suffix}" = {
@@ -51,11 +83,7 @@
             label = "orange";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/dev-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "dev" withVault;
         };
 
         appVms."${prefix}dev-llm${suffix}" = {
@@ -63,11 +91,7 @@
             label = "orange";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/dev-llm-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "dev-llm" withVault;
         };
 
         appVms."${prefix}qixos-dev${suffix}" = {
@@ -75,11 +99,11 @@
             label = "orange";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/qixos-dev";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "qixos-dev" (withVault // {
+            qubesSshClient.identityFile = "/home/user/.ssh/qixos-admin-test_ed25519";
+            qubesTcpForward.forgejo = { qube = review; port = 3000; };
+            qubes.gpgSplitClient.vaultName = pgp;
+          });
         };
 
         appVms."${prefix}browser${suffix}" = {
@@ -88,22 +112,14 @@
             netvm = "sys-mullvad";
             maxmem = 24000;
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/browser";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "browser" withVault;
         };
 
-        appVms."${prefix}review${suffix}" = {
+        appVms.${review} = {
           properties = {
             label = "gray";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/review-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "review" withVault;
         };
 
         appVms."${prefix}browser-dispvm${suffix}" = {
@@ -112,11 +128,7 @@
             netvm = "sys-mullvad";
             templateForDispvms = true;
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/browser";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "browser" withVault;
         };
 
         appVms."${prefix}documents${suffix}" = {
@@ -124,40 +136,40 @@
             label = "yellow";
             netvm = "none";
           };
-
-          localFlake = {
-            path = "users/op/nubes/appvms/documents";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "local" "documents" backedUp;
         };
 
-        appVms."${prefix}backup-repo${suffix}" = {
+        appVms.${backupRepo} = {
           properties = {
             label = "purple";
             netvm = "heavens-gateway-nube";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/backup-repo";
-            output = "qixosAppConfigurations.default";
+          nube = env "community" "backup-repo" {
+            qubesSplitSsh = { vault = splitSsh; extraVaults = [ "split-ssh-auto-nube" ]; };
+            qixosBackupRepo.storage.sshAgent = "/run/split-ssh/split-ssh-auto-nube.sock";
           };
         };
 
       };
 
       nubeClusters."${prefix}hidden-template${suffix}" = {
+        inputs = inputs // {
+          inherit live;
+          hidden = "git+ssh://git@github.com/originalposter/nix-confs?ref=master&dir=qix-hidden/nubes/appvms/heavens-gateway";
+        };
+
         template = {
           properties = {
             label = "black";
             maxmem = 14000;
           };
 
-	  volumes.root = "40 Gib";
+          volumes.root = "40 Gib";
 
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic-ssh";
-            output = "qixosTemplateConfigurations.default";
-          };
+          # `live` and `hidden` are reached over the split-ssh this template's own config
+          # sets up, so they are fetched after it has switched.
+          usesInputs = [ "community" ];
+          nube = env "community" "basic-ssh" { qubesSplitSsh.vault = splitSsh; };
         };
 
         appVms."${prefix}signal${suffix}" = {
@@ -165,11 +177,7 @@
             label = "green";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+ssh://config-vault-nube.qube/qixos-community?ref=refs/qixos/live&dir=users/op/nubes/appvms/signal";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "live" "signal" backedUp;
         };
 
         appVms."${prefix}matrix${suffix}" = {
@@ -177,65 +185,47 @@
             label = "yellow";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+ssh://config-vault-nube.qube/qixos-community?ref=refs/qixos/live&dir=users/op/nubes/appvms/matrix";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "live" "matrix" backedUp;
         };
-
 
         appVms."${prefix}heavens-gateway${suffix}" = {
           properties = {
             label = "green";
             netvm = "sys-mullvad";
-	    providesNetwork = true;
+            providesNetwork = true;
           };
-
-          remoteFlake = {
-            url = "git+ssh://git@github.com/originalposter/nix-confs?ref=master&dir=qix-hidden/nubes/appvms/heavens-gateway";
-            output = "qixosAppConfigurations.default";
-          };
+          # That repository still holds a nube flake. Its modules are used here as they are.
+          nube = i: { modules = i.hidden.qixosAppConfigurations.default.config.modules; };
         };
 
       };
 
       # Cluster for handling secrets
       nubeClusters."${prefix}template-secrets${suffix}" = {
+        inherit inputs;
+
         template = {
           properties = {
             label = "black";
             maxmem = 10000;
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
-            output = "qixosTemplateConfigurations.default";
-          };
+          nube = i: { modules = [ i.community.nixosModules.modules.profiles.basic-template ]; };
         };
 
-        appVms."${prefix}pgp${suffix}" = {
+        appVms.${pgp} = {
           properties = {
             label = "purple";
             netvm = "none";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/pgp-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "pgp" backedUp;
         };
 
-        appVms."${prefix}split-ssh${suffix}" = {
+        appVms.${splitSsh} = {
           properties = {
             label = "purple";
             netvm = "none";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/split-ssh-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "split-ssh" backedUp;
         };
 
         appVms."${prefix}password${suffix}" = {
@@ -243,11 +233,7 @@
             label = "black";
             netvm = "none";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/password-nube";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "password" backedUp;
         };
 
         appVms."${prefix}totp${suffix}" = {
@@ -255,11 +241,7 @@
             label = "black";
             netvm = "none";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=unstable&dir=users/op/nubes/appvms/totp";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "totp" backedUp;
         };
 
         appVms."${prefix}config-vault${suffix}" = {
@@ -267,26 +249,21 @@
             label = "purple";
             netvm = "none";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/config-vault";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "config-vault" withVault;
         };
 
       };
 
       # Small nube cluster with non-free software
       nubeClusters."${prefix}template-discord${suffix}" = {
+        inputs = inputs // { home-manager = "github:nix-community/home-manager"; };
+
         template = {
           properties = {
             label = "red";
             maxmem = 10000;
           };
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/templates/basic";
-            output = "qixosTemplateConfigurations.default";
-          };
+          nube = i: { modules = [ i.community.nixosModules.modules.profiles.basic-template ]; };
         };
 
         appVms."${prefix}discord${suffix}" = {
@@ -294,11 +271,7 @@
             label = "red";
             netvm = "sys-mullvad";
           };
-
-          remoteFlake = {
-            url = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "discord" { };
         };
       };
 
