@@ -1,6 +1,6 @@
 {
   description = ''
-     split-ssh-auto-nube: a split-ssh vault whose keys sign without asking, for clients
+     split-ssh-auto-nube: a split-ssh vault holding only keys in ~/.ssh/auto-keys, for clients
      that run unattended, such as the backup repo nube
     '';
 
@@ -18,7 +18,8 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.environments.split-ssh-auto
+        opQixCommunity.nixosModules.modules.environments.split-ssh
+        { qixosBackup.repoNube = "backup-repo-nube"; }
       ];
     };
   };
