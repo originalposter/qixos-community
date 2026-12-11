@@ -18,10 +18,9 @@
   outputs = { self, nixpkgs, opQixCommunity, qixCore, ... }:
   {
     qixosTemplateConfigurations.default = qixCore.lib.mkNubeTemplate { inherit nixpkgs; } {
-      modules = [ 
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-client
-        ({ lib, ... }: { qubesSplitSsh = { enable = true; vault = lib.mkDefault "split-ssh-nube"; }; })
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+      modules = [
+        opQixCommunity.nixosModules.modules.environments.basic-ssh
+        { qubesSplitSsh.vault = "split-ssh-nube"; }
       ];
     };
 

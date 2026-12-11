@@ -20,10 +20,7 @@
     # or sys-net.
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.blueprints.mullvad-netvm
-        { services.mullvad-vpn.gui.enable = true; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.sys-mullvad
       ];
     };
   };

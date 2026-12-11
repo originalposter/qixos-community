@@ -2,12 +2,7 @@
 # dev nube can go without them: a language server often runs code from the project it
 # opens (build scripts, proc macros, template haskell, lakefiles).
 #
-# Requires the dev-nube blueprint:
-#
-#   modules = [
-#     (opQixCommunity.nixosModules.modules.blueprints.dev-nube { inherit home-manager nixvim opQixCommunity; })
-#     opQixCommunity.nixosModules.modules.blueprints.dev-lsp
-#   ];
+# Requires the dev-nube blueprint.
 { config, lib, pkgs, ... }:
 let
   mkRaw = expr: { __raw = expr; };

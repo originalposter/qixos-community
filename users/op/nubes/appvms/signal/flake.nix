@@ -17,13 +17,8 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        ({ pkgs, ... }: {
-          environment.systemPackages = with pkgs; [signal-desktop];
-        })
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.signal
+        { qixosBackup.repoNube = "backup-repo-nube"; }
       ];
     };
 

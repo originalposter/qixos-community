@@ -17,14 +17,9 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-server
-        {
-          qubesSplitSshServer.enable = true;
-        }
-
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; }; }
-      ] ++ [ opQixCommunity.nixosModules.modules.blueprints.basic-template ];
+        opQixCommunity.nixosModules.modules.environments.split-ssh
+        { qixosBackup.repoNube = "backup-repo-nube"; }
+      ];
     };
   };
 }

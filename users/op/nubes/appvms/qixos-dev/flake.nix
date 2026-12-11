@@ -35,43 +35,16 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        (opQixCommunity.nixosModules.modules.blueprints.dev-nube {
-          inherit home-manager nixvim opQixCommunity;
-        })
-        opQixCommunity.nixosModules.modules.blueprints.dev-lsp
-
-        (opQixCommunity.nixosModules.modules.blueprints.llm-tools {
-          inherit claude-code-third-party;
-        })
-
-        opQixCommunity.nixosModules.modules.qubes-ssh-client
+        opQixCommunity.nixosModules.modules.environments.qixos-dev
         {
-          qubesSshClient = {
-            enable = true;
-            identityFile = "/home/user/.ssh/qixos-admin-test_ed25519";
-          };
-        }
-
-        opQixCommunity.nixosModules.modules.qubes-tcp-forward
-        {
-          # TODO: take the qube name as an argument from the realm config, once inner
-          # configs can be given arguments.
+          qubesSplitSsh.vault = "split-ssh-nube";
+          qixosBackup.repoNube = "backup-repo-nube";
+          qubesSshClient.identityFile = "/home/user/.ssh/qixos-admin-test_ed25519";
           qubesTcpForward.forgejo = { qube = "review-nube"; port = 3000; };
+          qubes.gpgSplitClient.vaultName = "pgp-nube";
         }
-
-        opQixCommunity.nixosModules.modules.evq.packages.qubes-gpg-split.client
-        {
-          qubes.gpgSplitClient = {
-            enable = true;
-            vaultName = "pgp-nube";
-          };
-        }
-
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
       ];
+      specialArgs.inputs = { inherit home-manager nixvim claude-code-third-party; };
     };
   };
 }

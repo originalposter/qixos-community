@@ -9,7 +9,11 @@
     lib = nixpkgs.lib;
     # `foo.nix` -> foo. A directory with a default.nix is that module; one without is a
     # namespace to recurse into. Both branches have to agree about default.nix.
-    importNixFiles = dir:
+    #
+    # Modules are exported as paths, not imported. The module system recognises a module
+    # reached twice as one module only by its path, and an environment imports the same
+    # files a nube may also name through here.
+    importNixFiles = leaf: dir:
       let
         entries = builtins.readDir dir;
         nixFiles = lib.filterAttrs (n: t:
@@ -19,18 +23,18 @@
         importEntry = n: t:
           if t == "directory" then
             (if builtins.pathExists (dir + "/${n}/default.nix")
-             then import (dir + "/${n}")
-             else importNixFiles (dir + "/${n}"))
-          else import (dir + "/${n}");
+             then leaf (dir + "/${n}")
+             else importNixFiles leaf (dir + "/${n}"))
+          else leaf (dir + "/${n}");
       in
       lib.mapAttrs' (n: t: lib.nameValuePair
         (lib.removeSuffix ".nix" n)
         (importEntry n t)) nixFiles;
   in {
     nixosModules = {
-      modules = importNixFiles ./modules;
-      nubes = importNixFiles ./nubes;
-      outer-configs = importNixFiles ./outer-configs;
+      modules = importNixFiles (path: path) ./modules;
+      nubes = importNixFiles import ./nubes;
+      outer-configs = importNixFiles import ./outer-configs;
     };
   };
 }

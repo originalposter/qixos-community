@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Nube configs are modules under `modules/environments`
+Each nube's configuration is now one module, `modules.environments.<name>`, which an
+inline nube can list directly. The nube flakes remain and wrap their environment. An
+environment names no other nube: set `qixosBackup.repoNube`, `qubesSplitSsh.vault` and the
+like beside it, as the nube flakes do.
+
+`blueprints.dev-nube`, `blueprints.llm-tools` and `blueprints.qixos-admin` are plain
+modules now and are no longer called with flake inputs. A nube using them passes the
+inputs in `specialArgs.inputs`, under these names: `home-manager` and `nixvim` for
+`dev-nube`, `claude-code-third-party` for `llm-tools`, `qixCore` for `qixos-admin`. For an
+inline nube whose cluster inputs have those names, that is `specialArgs.inputs = i`.
+`blueprints.dev-nube` no longer defaults `qubesSplitSsh.vault` to `split-ssh-nube`.
+
+The flake's `nixosModules.modules` are paths to the modules instead of the imported files.
+
 ### Bump nixpkgs and pin to 26.11 from unstable
 All nube configs bump their nixpkgs flake.lock and re-pin to follow nixpkgs version 26.11.
 

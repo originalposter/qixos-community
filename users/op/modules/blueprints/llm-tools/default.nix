@@ -1,13 +1,8 @@
-# LLM agents, kept apart from the dev-nube blueprint. A function of its flake inputs,
-# like the blueprint. Call it from a flake's outputs:
-#
-#   (opQixCommunity.nixosModules.modules.blueprints.llm-tools {
-#     inherit claude-code-third-party;
-#   })
-{ claude-code-third-party }:
-{ lib, pkgs, ... }:
+# LLM agents, kept apart from the dev-nube blueprint. Needs the claude-code-nix flake as
+# `inputs.claude-code-third-party` in the nube's specialArgs.
+{ lib, pkgs, inputs, ... }:
 {
-  nixpkgs.overlays = [ claude-code-third-party.overlays.default ];
+  nixpkgs.overlays = [ inputs.claude-code-third-party.overlays.default ];
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "claude-code"

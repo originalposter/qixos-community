@@ -1,13 +1,9 @@
 # Development nube configuration, shared by every nube that wants a working dev
 # environment.
 #
-# A function of the flake inputs it needs rather than a plain module, because
-# home-manager and nixvim both come from flake inputs and a module has no way to
-# reach them. Call it from a flake's outputs:
-#
-#   (opQixCommunity.nixosModules.modules.blueprints.dev-nube {
-#     inherit home-manager nixvim;
-#   })
+# Needs the home-manager and nixvim flakes as `inputs.home-manager` and `inputs.nixvim`
+# in the nube's specialArgs, and `qubesSplitSsh.vault` set to the nube that holds the
+# ssh keys.
 #
 # LLM tooling lives in the llm-tools blueprint and language servers in the dev-lsp
 # module, each imported alongside this one by the nubes that want it.
@@ -15,14 +11,17 @@
 # The home-manager layer here is op's personal configuration (git identity, nixvim,
 # shell). Anything wanting the tooling without the personal layer should take the
 # system-level parts and leave `home-manager.users` alone.
-{ home-manager, nixvim, opQixCommunity }:
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
+let
+  inherit (inputs) home-manager nixvim;
+in
 {
   imports = [
     home-manager.nixosModules.home-manager
-    opQixCommunity.nixosModules.modules.qubes-split-ssh-client
-    ({ lib, ... }: { qubesSplitSsh = { enable = true; vault = lib.mkDefault "split-ssh-nube"; }; })
+    ../../qubes-split-ssh-client.nix
   ];
+
+  qubesSplitSsh.enable = lib.mkDefault true;
 
   home-manager = {
     # useGlobalPkgs so the overlay and allowUnfreePredicate set below also apply to

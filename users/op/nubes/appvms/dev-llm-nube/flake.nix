@@ -36,20 +36,13 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        (opQixCommunity.nixosModules.modules.blueprints.dev-nube {
-          inherit home-manager nixvim opQixCommunity;
-        })
-        opQixCommunity.nixosModules.modules.blueprints.dev-lsp
-
-        (opQixCommunity.nixosModules.modules.blueprints.llm-tools {
-          inherit claude-code-third-party;
-        })
-
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.dev-llm-nube
+        {
+          qubesSplitSsh.vault = "split-ssh-nube";
+          qixosBackup.repoNube = "backup-repo-nube";
+        }
       ];
+      specialArgs.inputs = { inherit home-manager nixvim claude-code-third-party; };
     };
   };
 }

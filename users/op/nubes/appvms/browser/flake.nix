@@ -17,21 +17,11 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        ({ pkgs, ... }: {
-          environment.systemPackages = with pkgs; [ brave ];
-          programs.firefox.enable = true;
-        })
-
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-client
-        ({ lib, ... }: { qubesSplitSsh = { enable = true; vault = lib.mkDefault "split-ssh-nube"; }; })
-
-        opQixCommunity.nixosModules.modules.qix-pw.receiver
-        { qixPwReceiver.enable = true; }
-
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.browser
+        {
+          qubesSplitSsh.vault = "split-ssh-nube";
+          qixosBackup.repoNube = "backup-repo-nube";
+        }
       ];
     };
 
