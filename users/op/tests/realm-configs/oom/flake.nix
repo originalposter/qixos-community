@@ -1,6 +1,6 @@
 {
   description = ''
-    Outer config for the OOM scenario: one template given too little memory to evaluate
+    Realm config for the OOM scenario: one template given too little memory to evaluate
     its own configuration, so the nix build inside qixos.Switch is killed part way.
 
     Its own scenario rather than a variant of smoke, because applying this is meant to

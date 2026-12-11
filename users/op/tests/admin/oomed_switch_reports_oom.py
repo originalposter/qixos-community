@@ -5,7 +5,7 @@ The difference matters to whoever reads the failure: one of them names the fix, 
 to give the template more RAM, and the other says only that nixos-rebuild exited
 non-zero.
 
-The kill is provoked by the scenario's outer config, which pairs a template with modest
+The kill is provoked by the scenario's realm config, which pairs a template with modest
 memory against one nube whose configuration is expensive to evaluate. Starving the
 template on its own did not work: core.nix gives every nube swap on /dev/xvdc1, so at
 memory=600 with ballooning off a switch thrashed for over ten minutes without ever being

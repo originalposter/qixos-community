@@ -188,7 +188,7 @@
         {
           qubes.gpgSplitClient = {
             enable = true;
-            # The qube name the outer config gives the vault above.
+            # The qube name the realm config gives the vault above.
             vaultName = "test-demo-gpg-vault";
           };
         }

@@ -1,6 +1,6 @@
 {
   description = ''
-    Outer config for the split password demo: a vault and a browser, owned by the test
+    Realm config for the split password demo: a vault and a browser, owned by the test
     admin. Applied and driven by hand, not by the suite.
 
     dom0 needs a policy line before a password can cross, in a file under

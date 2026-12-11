@@ -29,6 +29,10 @@ or they start asking and the backup repo's unattended pushes wait on a prompt.
 `modules/blueprints` is now `modules/profiles`, so `modules.blueprints.<name>` is
 `modules.profiles.<name>`. The entries below use the new name.
 
+`outer-configs/` is now `realm-configs/`, here and under `tests/`, and the flake exports
+them as `nixosModules.realm-configs`. A `--flake ./users/op/outer-configs/<name>` becomes
+`--flake ./users/op/realm-configs/<name>`.
+
 The flake's `nixosModules.modules` are paths to the modules instead of the imported files.
 
 ### Bump nixpkgs and pin to 26.11 from unstable

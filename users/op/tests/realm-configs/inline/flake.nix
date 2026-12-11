@@ -1,6 +1,6 @@
 {
   description = ''
-    Outer config for the inline scenario: one AppVM whose configuration is written here,
+    Realm config for the inline scenario: one AppVM whose configuration is written here,
     in a cluster configured inline, on the smoke suite's template.
 
     A cluster is configured inline or built from flakes, not both, so this cannot join
@@ -75,7 +75,7 @@
                   name = "inline-config-reaches-the-nube";
                   text = ''
                     grep -qx ${lib.escapeShellArg nubeName} /etc/qixos-test/inline-config
-                    echo "this nube runs the configuration its outer config writes for it"
+                    echo "this nube runs the configuration its realm config writes for it"
                   '';
                 };
               })

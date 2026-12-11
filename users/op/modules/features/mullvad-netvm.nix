@@ -1,5 +1,5 @@
 # A netvm that sends the qubes behind it through Mullvad, with the Mullvad app's daemon.
-# The nube needs `providesNetwork = true` in the outer config, and the qubes it serves
+# The nube needs `providesNetwork = true` in the realm config, and the qubes it serves
 # name it as their netvm.
 #
 # Log in once, with the GUI or `mullvad account login`.

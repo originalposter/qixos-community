@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """qixos-rebuild relock re-locks a localFlake, from the admin through a disposable.
 
-The fixture is a git repo made here on the admin, holding an outer config whose one nube
+The fixture is a git repo made here on the admin, holding an realm config whose one nube
 is a localFlake, and that flake on a stale lock. After a relock the flake holds a real
 lock, fetched by a disposable the admin called itself.
 

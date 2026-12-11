@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Applying an already converged config leaves nothing pending.
 
-Usage: apply_is_idempotent.py <outer-config-flake-ref>
+Usage: apply_is_idempotent.py <realm-config-flake-ref>
 """
 import subprocess
 import sys
@@ -25,7 +25,7 @@ def pending_changes(diff_output):
 
 def main(argv):
     if len(argv) != 2:
-        print(f"usage: {argv[0]} <outer-config-flake-ref>", file=sys.stderr)
+        print(f"usage: {argv[0]} <realm-config-flake-ref>", file=sys.stderr)
         return 2
     flake = argv[1]
 

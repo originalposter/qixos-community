@@ -2,7 +2,7 @@
 """Run the qixos test suite.
 
 The suite is a list of scenarios, each a fleet state and the tests that read it. A
-scenario's `setup` is the outer config to apply before its tests run.
+scenario's `setup` is the realm config to apply before its tests run.
 
 Where a new test goes depends on whether apply is part of what it is testing. If it is,
 the test owns the apply and gets a scenario of its own with no setup, because running
@@ -44,7 +44,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 # the cluster templates.
 SUITE_PREFIX = "test-"
 
-# `setup` is the outer config to apply first, or None when the scenario's tests bring
+# `setup` is the realm config to apply first, or None when the scenario's tests bring
 # their own. See the module docstring for which a test wants.
 Scenario = collections.namedtuple("Scenario", "name setup tests")
 
@@ -185,9 +185,9 @@ def nube_tests(vm):
     return not (failed or missing or unexpected)
 
 
-SMOKE = "./users/op/tests/outer-configs/smoke#smoke"
-SMOKE_DIR = "./users/op/tests/outer-configs/smoke"
-INLINE = "./users/op/tests/outer-configs/inline#inline"
+SMOKE = "./users/op/tests/realm-configs/smoke#smoke"
+SMOKE_DIR = "./users/op/tests/realm-configs/smoke"
+INLINE = "./users/op/tests/realm-configs/inline#inline"
 
 SCENARIOS = [
     Scenario(
@@ -275,7 +275,7 @@ SCENARIOS = [
             )),
             # Needs the fourth and fifth lines, and the network: the disposable the vault
             # starts, from test-smoke-nube, fetches the fixture's input. Runs
-            # `qixos-rebuild relock`, which reads the outer config it is given and
+            # `qixos-rebuild relock`, which reads the realm config it is given and
             # applies nothing.
             ("vault-relocks-live-flakes", lambda: admin_test(
                 "./users/op/tests/admin/vault_relocks_live_flakes.py",
@@ -289,7 +289,7 @@ SCENARIOS = [
         ],
     ),
 
-    # A cluster configured inline in the outer config. It takes over smoke's template until
+    # A cluster configured inline in the realm config. It takes over smoke's template until
     # the next apply of smoke. It is its own scenario because a cluster cannot be both inline
     # and built from flakes. It runs right after smoke, so the template already runs the core
     # under test.
@@ -310,7 +310,7 @@ SCENARIOS = [
         tests=[
             ("one-broken-appvm-leaves-its-siblings-built", lambda: admin_test(
                 "./users/op/tests/admin/one_broken_appvm_leaves_its_siblings_built.py",
-                "./users/op/tests/outer-configs/smoke#smokeWithBrokenAppVm",
+                "./users/op/tests/realm-configs/smoke#smokeWithBrokenAppVm",
                 "test-smoke-template",
                 "test-smoke-broken",
                 "test-smoke-nube",
@@ -331,7 +331,7 @@ SCENARIOS = [
         setup=None,
         tests=[
             # Names and values as qvm-prefs reports them, which is snake_case and
-            # True/False, not the camelCase the outer config is written in.
+            # True/False, not the camelCase the realm config is written in.
             ("properties-match-expected", lambda: admin_test(
                 "./users/op/tests/admin/properties_match_expected.py",
                 SMOKE,
@@ -387,7 +387,7 @@ SCENARIOS = [
         setup=None,
         tests=[
             # Bytes, because the test does not carry a second copy of the size parser
-            # the outer config is read with. 3 GiB, as smoke declares for this nube.
+            # the realm config is read with. 3 GiB, as smoke declares for this nube.
             ("volumes-match-expected", lambda: admin_test(
                 "./users/op/tests/admin/volumes_match_expected.py",
                 SMOKE,
@@ -405,7 +405,7 @@ SCENARIOS = [
         tests=[
             ("oom-switch-reports-oom", lambda: admin_test(
                 "./users/op/tests/admin/oomed_switch_reports_oom.py",
-                "./users/op/tests/outer-configs/oom#oom",
+                "./users/op/tests/realm-configs/oom#oom",
                 "test-oom-template",
             )),
 
@@ -413,7 +413,7 @@ SCENARIOS = [
             # together, which a switch gets through only by building them one at a time.
             ("oom-heavy-cluster-switches-one-appvm-at-a-time", lambda: admin_test(
                 "./users/op/tests/admin/heavy_cluster_switches_one_appvm_at_a_time.py",
-                "./users/op/tests/outer-configs/oom#sequenced",
+                "./users/op/tests/realm-configs/oom#sequenced",
                 "test-oom-seq-template",
                 "test-oom-seq-a",
                 "test-oom-seq-b",
@@ -457,7 +457,7 @@ def run_scenario(scenario):
 
 
 def main(argv):
-    # Outer config refs, and the localFlake paths inside them, resolve against the
+    # Realm config refs, and the localFlake paths inside them, resolve against the
     # repo root, so run from there whatever the caller's cwd.
     os.chdir(REPO_ROOT)
 

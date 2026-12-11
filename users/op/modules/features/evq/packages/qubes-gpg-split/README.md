@@ -14,7 +14,7 @@ This directory has three parts:
 
 ## The backend qube
 
-It must have `netvm = "none"` in the outer config - that isolation is the entire point, and nothing in the module enforces it.
+It must have `netvm = "none"` in the realm config - that isolation is the entire point, and nothing in the module enforces it.
 
 ```nix
 {
