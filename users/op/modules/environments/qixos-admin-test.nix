@@ -12,8 +12,8 @@
 {
   imports = [
     ../profiles/qixos-admin.nix
-    ../features/qubes-ssh-server.nix
-    ../features/qubes-ssh-client.nix
+    ../features/qubes-ssh/server.nix
+    ../features/qubes-ssh/client.nix
     ../profiles/basic-template
   ];
   environment.systemPackages = with pkgs; [ python3 ];

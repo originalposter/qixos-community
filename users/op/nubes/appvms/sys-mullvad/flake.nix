@@ -1,7 +1,7 @@
 {
   description = ''
     sys-mullvad: the netvm that sends other qubes through Mullvad. See
-    modules/features/mullvad-netvm.nix.
+    modules/features/mullvad-netvm.
   '';
 
   inputs = {

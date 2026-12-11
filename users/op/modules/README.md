@@ -16,5 +16,5 @@ come through `specialArgs`, since `imports` reads them. In a realm config:
       specialArgs.inputs = i;
     };
 
-The `features/evq` directory contains code I took from the nixos qubes template made by
+The `features/qubes-gpg-split` directory contains code I took from the nixos qubes template made by
 github user evq.

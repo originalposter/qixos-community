@@ -2,7 +2,7 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    ../features/qubes-split-ssh-client.nix
+    ../features/qubes-split-ssh/client.nix
     ../features/qix-pw/receiver.nix
     ../features/backup/client.nix
     ../profiles/basic-template

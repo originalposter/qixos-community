@@ -1,6 +1,6 @@
 # Client half of the qrexec ssh tunnel. Teaches ssh to reach a qube by name, by
 # routing any host ending in `.qube` through the target's `qubes.Ssh` qrexec service
-# instead of the network. Pair with qubes-ssh-server.nix on the target.
+# instead of the network. Pair with server.nix on the target.
 #
 #   ssh vault.qube
 #   ssh vault.qube systemctl is-system-running

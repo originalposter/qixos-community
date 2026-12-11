@@ -32,7 +32,7 @@
     ];
 
     sshServer = [
-      opQixCommunity.nixosModules.modules.features.qubes-ssh-server
+      opQixCommunity.nixosModules.modules.features.qubes-ssh.server
       {
         qubesSshServer = {
           enable = true;
@@ -152,7 +152,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.features.evq.packages.qubes-gpg-split.server
+        opQixCommunity.nixosModules.modules.features.qubes-gpg-split.server
         ({ pkgs, ... }: {
           qubes.gpgSplitServer.enable = true;
 

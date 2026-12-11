@@ -3,7 +3,7 @@
 {
   imports = [
     ../profiles/qixos-admin.nix
-    ../features/qubes-split-ssh-client.nix
+    ../features/qubes-split-ssh/client.nix
     ../profiles/basic-template
   ];
   qubesSplitSsh.enable = lib.mkDefault true;

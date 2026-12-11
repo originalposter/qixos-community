@@ -3,7 +3,7 @@
 # keep only keys meant for unattended clients there. Set `qixosBackup.repoNube`.
 { lib, config, ... }:
 {
-  imports = [ ../features/qubes-split-ssh-server.nix ../features/backup/client.nix ../profiles/basic-template ];
+  imports = [ ../features/qubes-split-ssh/server.nix ../features/backup/client.nix ../profiles/basic-template ];
   qubesSplitSshServer = {
     enable = lib.mkDefault true;
     autoKeyDirs = lib.mkDefault [ "/home/${config.services.qubes.core.username}/.ssh/auto-keys" ];

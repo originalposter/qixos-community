@@ -29,14 +29,19 @@ inline nube whose cluster inputs have those names, that is `specialArgs.inputs =
 
 The modules that were directly under `modules/` moved to `modules/features/`, so
 `modules.backup.client` is now `modules.features.backup.client`, and likewise for
-`qix-pw`, `evq` and the `qubes-*` modules. `config-vault`, `forgejo` and `mullvad-netvm`
-moved there too, out of what was `blueprints`, and are now `features.<name>`.
+`qix-pw`. `config-vault`, `forgejo` and `mullvad-netvm` moved there too, out of what was
+`blueprints`, and are now `features.<name>`.
+
+Every feature is a directory. A client and its server share one:
+`modules.qubes-split-ssh-client` is now `modules.features.qubes-split-ssh.client`,
+`modules.qubes-ssh-server` is `modules.features.qubes-ssh.server`, and
+`modules.evq.packages.qubes-gpg-split.client` is `modules.features.qubes-gpg-split.client`,
+with `server` likewise for each. `qubes-git-client` and `qubes-tcp-forward` keep their names
+under `features`.
 
 The split-ssh vault serves both kinds of key: those in `~/.ssh/keys` ask before every
 use and those in `~/.ssh/auto-keys` sign without asking. `environments.split-ssh-auto` is
-gone and `split-ssh-auto-nube` uses `environments.split-ssh`. In `split-ssh-auto-nube`,
-move the keys from `~/.ssh/keys` to `~/.ssh/auto-keys` before rebooting it on this config,
-or they start asking and the backup repo's unattended pushes wait on a prompt.
+gone and `split-ssh-auto-nube` uses `environments.split-ssh`.
 
 `modules/blueprints` is now `modules/profiles`, so `modules.blueprints.<name>` is
 `modules.profiles.<name>`. The entries below use the new name.

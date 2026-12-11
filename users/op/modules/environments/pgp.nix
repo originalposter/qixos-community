@@ -4,7 +4,7 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    ../features/evq/packages/qubes-gpg-split/server
+    ../features/qubes-gpg-split/server
     ../features/backup/client.nix
     ../profiles/basic-template
   ];

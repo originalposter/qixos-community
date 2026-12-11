@@ -12,10 +12,10 @@
 { lib, ... }:
 {
   imports = [
-    ../features/forgejo.nix
+    ../features/forgejo
     ../profiles/dev-nube
     ../profiles/dev-lsp
-    ../features/qubes-ssh-client.nix
+    ../features/qubes-ssh/client.nix
     ../features/qix-pw/receiver.nix
     ../features/backup/client.nix
     ../profiles/basic-template

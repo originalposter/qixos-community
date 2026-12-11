@@ -4,7 +4,7 @@
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
-    ../features/qubes-split-ssh-client.nix
+    ../features/qubes-split-ssh/client.nix
     ../profiles/basic-template
   ];
 

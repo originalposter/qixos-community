@@ -18,7 +18,7 @@ in
 {
   imports = [
     home-manager.nixosModules.home-manager
-    ../../features/qubes-split-ssh-client.nix
+    ../../features/qubes-split-ssh/client.nix
   ];
 
   # `qubesSplitSsh.vault` has no default: the nube names its ssh key vault.

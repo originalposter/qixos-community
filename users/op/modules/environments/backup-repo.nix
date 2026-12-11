@@ -14,7 +14,7 @@
 #   qubes.SshAgent * <this nube> <the unattended vault> allow
 { lib, ... }:
 {
-  imports = [ ../features/qubes-split-ssh-client.nix ../features/backup/repo.nix ../profiles/basic-template ];
+  imports = [ ../features/qubes-split-ssh/client.nix ../features/backup/repo.nix ../profiles/basic-template ];
   qubesSplitSsh.enable = lib.mkDefault true;
   qixosBackupRepo.enable = lib.mkDefault true;
 }

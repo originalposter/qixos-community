@@ -2,7 +2,7 @@
 #
 # sshd listens on loopback only and a qrexec service pipes stdio to it, so the
 # listener is unreachable from the netvm or the LAN even when the qube has one. dom0
-# policy is the thing that decides who may connect. Pair with qubes-ssh-client.nix,
+# policy is the thing that decides who may connect. Pair with client.nix,
 # which documents the policy line.
 #
 # Off by default, and worth leaving off unless a qube specifically needs remote

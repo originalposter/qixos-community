@@ -13,7 +13,7 @@
 #   service argument and runs upload-pack on that one repository. No credentials, because
 #   a template has to fetch without holding a secret. Nothing the client sends decides
 #   which repository is served, so dom0 policy decides it: a line per repository, or `*`
-#   for all of them. qubes-git-client.nix is the other half and documents the policy.
+#   for all of them. ../qubes-git-client is the other half and documents the policy.
 # - Relocks over qixos.RelockConfigVault, from `qixos-rebuild relock` on the admin,
 #   naming the repository and, on stdin, which of its flakes to re-lock in disposables.
 #   Two dom0 lines, the second naming a nube with a netvm and templateForDispvms for the

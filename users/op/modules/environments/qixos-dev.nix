@@ -9,9 +9,9 @@
     ../profiles/dev-nube
     ../profiles/dev-lsp
     ../profiles/llm-tools
-    ../features/qubes-ssh-client.nix
-    ../features/qubes-tcp-forward.nix
-    ../features/evq/packages/qubes-gpg-split/client
+    ../features/qubes-ssh/client.nix
+    ../features/qubes-tcp-forward
+    ../features/qubes-gpg-split/client
     ../features/backup/client.nix
     ../profiles/basic-template
   ];

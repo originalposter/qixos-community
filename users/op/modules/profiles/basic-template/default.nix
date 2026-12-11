@@ -6,7 +6,7 @@
     };
   };
 
-  imports = [ ../../features/qubes-git-client.nix ];
+  imports = [ ../../features/qubes-git-client ];
 
   hardware.graphics.enable = true;
 

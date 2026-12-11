@@ -70,7 +70,7 @@ let
   };
 in
 {
-  # See qubes-ssh-server.nix: a key of its own, so importing this by path and through
+  # See ../qubes-ssh/server.nix: a key of its own, so importing this by path and through
   # the flake's nixosModules cannot collide over programs.git.
   key = "qixos-community/modules/qubes-git-client";
 

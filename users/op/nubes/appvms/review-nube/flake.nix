@@ -1,6 +1,6 @@
 {
   description = ''
-    review-nube: Forgejo. See modules/features/forgejo.nix.
+    review-nube: Forgejo. See modules/features/forgejo.
   '';
 
   inputs = {
