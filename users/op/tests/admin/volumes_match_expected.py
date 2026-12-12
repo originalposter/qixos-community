@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A nube's volumes are at least the size the outer config declared, filesystems too.
+"""A nube's volumes are at least the size the realm config declared, filesystems too.
 
 Two halves, because they break for unrelated reasons and only one of them is visible
 from dom0. Growing the volume is qixos-rebuild reconciling and the admin API permitting
@@ -31,7 +31,7 @@ FILLED = 0.9
 def remove(vm):
     """Remove the qube, by name.
 
-    Not by reconciling to an empty outer config, which is scoped to the management tag
+    Not by reconciling to an empty realm config, which is scoped to the management tag
     rather than to a scenario and would take every other qube this admin manages with it.
     """
     result = subprocess.run(["qvm-remove", "-f", vm], capture_output=True, text=True)

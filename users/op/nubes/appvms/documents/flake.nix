@@ -16,12 +16,9 @@
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
-      # TODO: Fill this with more useful documents management stuff
       modules = [
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.documents
+        { qixosBackup.repoNube = "backup-repo-nube"; }
       ];
     };
 

@@ -21,65 +21,17 @@
   };
 
   outputs = { self, nixpkgs, home-manager, opQixCommunity, qixCore, ... }:
-  let
-    sharedModules = [
-      opQixCommunity.nixosModules.modules.blueprints.basic-template
-    ];
-  in
   {
     qixosTemplateConfigurations.test = qixCore.lib.mkNubeTemplate { inherit nixpkgs; } {
-      modules = [({ pkgs , ... }:{
-        environment.systemPackages = with pkgs; [
-          alacritty
-        ];
-
-        boot.plymouth.enable = false;
-
-        boot.kernelParams = [
-          "console=tty0"
-          "console=hvc0"
-          "systemd.log_level=info"
-          "systemd.show_status=true"
-        ];
-      })] ++ sharedModules;
-
+      modules = [ opQixCommunity.nixosModules.modules.environments.test-template ];
     };
 
     qixosAppConfigurations.test = qixCore.lib.mkNubeApp {
       modules = [
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.user = { pkgs, ... }: {
-              home.stateVersion = "24.05";
-              home.packages = with pkgs; [ brave ];
-              programs.firefox.enable = true;
-            };
-          };
-        }
-
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-client
-        { qubesSplitSsh = { enable = true; vault = "split-ssh-nube"; }; }
-        ({ pkgs, ... }: {
-          environment.systemPackages = with pkgs; [
-            signal-desktop
-          ];
-
-          systemd.user.services.qixos-user-test = {
-            description = "qixos user systemd test marker";
-            wantedBy = [ "default.target" ];
-            serviceConfig = {
-              Type = "oneshot";
-              RemainAfterExit = true;
-              ExecStart = pkgs.writeShellScript "qixos-user-test" ''
-                echo "started at $(date)" > /tmp/qixos-user-test.marker
-              '';
-            };
-          };
-        })
-      ] ++ sharedModules;
+        opQixCommunity.nixosModules.modules.environments.test
+        { qubesSplitSsh.vault = "split-ssh-nube"; }
+      ];
+      specialArgs.inputs = { inherit home-manager; };
     };
 
     nixosConfigurations.template = self.qixosTemplateConfigurations.test.nixosConfigurations.default;

@@ -122,7 +122,7 @@ if [ -n "${QIXCORE:-}" ]; then
     sed -i 's|url = \"git+https://github.com/originalposter/qixos?[^\"]*\";|url = \"path:../../../../../$CORE_DIR\";|' users/op/tests/nubes/*/flake.nix
     # An inline cluster names qixCore as a cluster input. A path: url means nothing on the
     # template, so the input becomes a { path }, which is shipped with the cluster.
-    sed -i 's|{ url = \"git+https://github.com/originalposter/qixos?[^\"]*\"; }|{ path = \"../../../../../$CORE_DIR\"; }|' users/op/tests/outer-configs/*/flake.nix
+    sed -i 's|{ url = \"git+https://github.com/originalposter/qixos?[^\"]*\"; }|{ path = \"../../../../../$CORE_DIR\"; }|' users/op/tests/realm-configs/*/flake.nix
     git add -A
     for nube in users/op/tests/nubes/*/; do
       grep -q 'path:../../../../../$CORE_DIR' \"\$nube/flake.nix\" || continue
@@ -168,7 +168,7 @@ case "$target" in
     ;;
   demo)
     echo "applying the demo scenario..."
-    ssh_admin "cd $REMOTE && qixos-rebuild --flake ./users/op/tests/outer-configs/demo#demo apply --update"
+    ssh_admin "cd $REMOTE && qixos-rebuild --flake ./users/op/tests/realm-configs/demo#demo apply --update"
     ;;
   test)
     echo "running the suite..."

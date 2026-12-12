@@ -17,23 +17,8 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        ({ pkgs, ... }: {
-          environment.systemPackages = with pkgs; [ xdg-utils element-desktop iamb brave ];
-          xdg.mime.defaultApplications = {
-            "text/html" = "brave-browser.desktop";
-            "x-scheme-handler/http" = "brave-browser.desktop";
-            "x-scheme-handler/https" = "brave-browser.desktop";
-            "x-scheme-handler/io.element.desktop" = "element-desktop.desktop";
-          };
-        })
-
-        opQixCommunity.nixosModules.modules.qix-pw.receiver
-        { qixPwReceiver.enable = true; }
-
-        opQixCommunity.nixosModules.modules.backup.client
-        { qixosBackup = { enable = true; repoNube = "backup-repo-nube"; automatic = true; }; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.matrix
+        { qixosBackup.repoNube = "backup-repo-nube"; }
       ];
     };
 

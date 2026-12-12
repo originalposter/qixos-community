@@ -1,6 +1,6 @@
 {
   description = ''
-     split-ssh-auto-nube: a split-ssh vault whose keys sign without asking, for clients
+     split-ssh-auto-nube: a split-ssh vault holding only keys in ~/.ssh/auto-keys, for clients
      that run unattended, such as the backup repo nube
     '';
 
@@ -18,18 +18,9 @@
   {
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        # Every key here signs for whoever dom0 policy lets call qubes.SshAgent on this
-        # nube, without asking, so keep only keys meant for that here, and the policy to
-        # the nubes that need them.
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-server
-        {
-          qubesSplitSshServer = {
-            enable = true;
-            keyDirs = [ ];
-            autoKeyDirs = [ "/home/user/.ssh/keys" ];
-          };
-        }
-      ] ++ [ opQixCommunity.nixosModules.modules.blueprints.basic-template ];
+        opQixCommunity.nixosModules.modules.environments.split-ssh
+        { qixosBackup.repoNube = "backup-repo-nube"; }
+      ];
     };
   };
 }

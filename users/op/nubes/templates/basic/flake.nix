@@ -18,7 +18,7 @@
   outputs = { self, nixpkgs, opQixCommunity, qixCore, ... }:
   {
     qixosTemplateConfigurations.default = qixCore.lib.mkNubeTemplate { inherit nixpkgs; } {
-      modules = [ opQixCommunity.nixosModules.modules.blueprints.basic-template ];
+      modules = [ opQixCommunity.nixosModules.modules.profiles.basic-template ];
     };
 
     nixosConfigurations.default = self.qixosTemplateConfigurations.default.nixosConfigurations.default;

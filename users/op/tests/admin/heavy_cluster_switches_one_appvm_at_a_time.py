@@ -5,7 +5,7 @@ A template used to evaluate itself and every AppVM of its cluster in a single ni
 memory a switch needed was the sum of them all. qixos.Switch now builds the template and
 then each AppVM with a nix of its own, and needs only as much as the largest. The fixture
 is sized between the two: each AppVM fits in the template's memory and the four of them
-together do not. See the `sequenced` config in outer-configs/oom.
+together do not. See the `sequenced` config in realm-configs/oom.
 
 Passing takes more than the apply succeeding. A qixos.Switch from before AppVMs were
 built separately, which is what a template cloned from an older base template carries,

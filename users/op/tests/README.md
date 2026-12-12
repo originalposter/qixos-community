@@ -27,7 +27,7 @@ behind `run-tests`. Tests then sit next to the logic they cover and read that mo
 options instead of duplicating its defaults. Any nube importing the module gets them by
 setting `qixosTests.enable`.
 
-**Scenario** - a fleet state and the tests that read it. Its `setup` is the outer config to
+**Scenario** - a fleet state and the tests that read it. Its `setup` is the realm config to
 apply before they run, or `None` when its tests apply for themselves.
 
 **Runner** - `run`, the only orchestrator. Walks the scenarios in order, applies each one's
@@ -85,7 +85,7 @@ its base template and any deliberately kept cluster template.
 | `admin/harness.py` | ssh transport, power controls, and the reads several tests share |
 | `runner.nix` | the in-nube half: turns `qixosTests.tests` into `run-tests` |
 | `nubes/<name>/` | inner configs the scenarios build |
-| `outer-configs/<name>/` | fleet definitions a scenario's `setup` applies |
+| `realm-configs/<name>/` | fleet definitions a scenario's `setup` applies |
 
 `runner.nix` sits inside op's flake because a module cannot import across a flake boundary,
 so a harness anywhere else could not be pulled in by the module whose tests it carries.
@@ -252,10 +252,10 @@ scenario that has a setup and must not run `qixos-rebuild apply` itself.
 
 Prefer joining `smoke`. A new scenario costs another template clone and a full build.
 
-1. An outer config at `outer-configs/<name>/flake.nix`, with every qube named
+1. An realm config at `realm-configs/<name>/flake.nix`, with every qube named
    `test-<name>-*` so teardown finds them by prefix.
 2. Inner configs at `nubes/<name>/`, or point `localFlake` at an existing one.
-3. A `Scenario` in `SCENARIOS`, with `setup` pointing at the outer config's flake output,
+3. A `Scenario` in `SCENARIOS`, with `setup` pointing at the realm config's flake output,
    or `setup=None` if its tests apply for themselves.
 
 ### Before you trust it
@@ -291,7 +291,7 @@ Unit tests. No qubes, no scenario. See [The core suite](#the-core-suite).
 
 ### smoke
 
-Fleet: `outer-configs/smoke`, one template and four AppVMs, inner configs in `nubes/smoke`.
+Fleet: `realm-configs/smoke`, one template and four AppVMs, inner configs in `nubes/smoke`.
 
 **backups** (nube test, in-nube, `test-smoke-backup`). The nube is its own repo nube, and
 restic runs the `qixos.ResticBackup` service directly, so the qrexec hop is not covered:
@@ -382,19 +382,19 @@ line, so it runs near the end, before the relock tests.
 disposable fetches the fixture's input, and a `qixos-rebuild` with `relock` (see `QIXCORE`
 above). They run last.
 
-- `vault-relocks-live-flakes` - `qixos-rebuild relock` re-locks a vault flake built from `refs/qixos/live`, read from the never-applied `relock` outer config in `outer-configs/smoke`
-- `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an outer config the test makes
+- `vault-relocks-live-flakes` - `qixos-rebuild relock` re-locks a vault flake built from `refs/qixos/live`, read from the never-applied `relock` realm config in `realm-configs/smoke`
+- `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an realm config the test makes
 
 ### inline
 
-Fleet: `outer-configs/inline`, smoke's template and one AppVM, the cluster configured
-inline in the outer config. Its own scenario because a cluster is inline or built from
+Fleet: `realm-configs/inline`, smoke's template and one AppVM, the cluster configured
+inline in the realm config. Its own scenario because a cluster is inline or built from
 flakes, not both. It runs right after smoke, whose template it takes over until the next
 apply of smoke, so that template already runs the core under test. Needs a qixos core
 that knows inline clusters, on the admin and on the template.
 
 - `inline-nube` (nube test, in-nube, `test-inline-nube`) - the AppVM boots and switches to
-  a configuration written in the outer config, and runs the shared in-nube tests
+  a configuration written in the realm config, and runs the shared in-nube tests
 - `inline-config-reaches-the-nube` - declared by that configuration with the file it
   checks for
 
@@ -413,7 +413,7 @@ Nube tests, admin. Its own scenario because it applies, and because it removes t
 asserted on. Every value in the fixture differs from the qubes default on purpose: one
 that matches proves nothing, since apply would set nothing and the check would still pass.
 
-- `properties-match-expected` - a nube's qubes-level properties are what the outer config declared, across memory, maxmem, vcpus, autostart, includeInBackups, qrexecTimeout, shutdownTimeout, templateForDispvms, defaultDispvm and netvm
+- `properties-match-expected` - a nube's qubes-level properties are what the realm config declared, across memory, maxmem, vcpus, autostart, includeInBackups, qrexecTimeout, shutdownTimeout, templateForDispvms, defaultDispvm and netvm
 
 ### idempotent
 
@@ -426,7 +426,7 @@ in the cluster.
 
 Nube tests, admin. Its own scenario because it applies, and it ends two nubes short. Owns
 its fixture, so it runs alone. All three applies are `--no-switch`. The configs it applies
-are derived from `smoke` in `outer-configs/smoke/flake.nix`.
+are derived from `smoke` in `realm-configs/smoke/flake.nix`.
 
 - `dispvm-template-deletion-is-ordered` - a dispvm template and the nube naming it are removed together in whichever order qubes accepts, and removing the template alone is refused with both left standing
 
@@ -437,7 +437,7 @@ half only happens in a booted nube. A volume that grew while its filesystem stay
 looks correct to `qvm-volume`. The nube is removed before the apply, so a floor an earlier
 run already met cannot pass.
 
-- `volumes-match-expected` - a nube's volumes are at least the size the outer config declared, and the filesystems on them grew to match
+- `volumes-match-expected` - a nube's volumes are at least the size the realm config declared, and the filesystems on them grew to match
 
 ### oom
 
@@ -498,7 +498,7 @@ a config can evaluate cleanly and silently contain nothing.
 code of its own rather than the generic nixos-rebuild failure. The same shape as
 `oom-switch-reports-oom` and for the same reason: the two are indistinguishable to whoever
 reads the failure, while the fixes they call for are not, one of them now being to raise
-`volumes.root` in the outer config. No such code exists yet, so this needs one in qixos
+`volumes.root` in the realm config. No such code exists yet, so this needs one in qixos
 core's `protocol.py` alongside `OomKillerError` before there is anything to assert against.
 
 **Sequences.** Several of the above are sequences rather than one pass: apply twice, rename
