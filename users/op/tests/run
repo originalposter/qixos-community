@@ -286,6 +286,10 @@ SCENARIOS = [
             ("admin-relocks-a-local-flake", lambda: admin_test(
                 "./users/op/tests/admin/admin_relocks_a_local_flake.py",
             )),
+            # The same line.
+            ("admin-relocks-an-inline-family", lambda: admin_test(
+                "./users/op/tests/admin/admin_relocks_an_inline_family.py",
+            )),
         ],
     ),
 
@@ -298,6 +302,12 @@ SCENARIOS = [
         setup=INLINE,
         tests=[
             ("inline-nube", lambda: nube_tests("test-inline-nube")),
+            # Switches the template again, so it comes after the nube's own tests.
+            ("template-starts-from-the-admins-lock", lambda: admin_test(
+                "./users/op/tests/admin/template_starts_from_the_admins_lock.py",
+                INLINE,
+                "test-smoke-template",
+            )),
         ],
     ),
 
