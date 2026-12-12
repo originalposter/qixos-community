@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### The realm configs configure their nubes inline
+`realm-configs/example`, `gaia`, `stronghold` and `test` no longer point each nube at a nube
+flake. Each cluster lists its `inputs`, and each nube has a `nube` function that returns an
+environment from one of them and the realm's own values. A name such as the split-ssh
+vault's is written once in the realm config and used both for the qube and in the nubes
+that reach it. The flakes under `nubes/` remain for flake-built clusters.
+
+A template takes an inline cluster only once it runs a qixos core that has inline nube
+configs, so switch it to such a core from its flake first.
+
+The old test nube has environments too, `environments.test` and `environments.test-template`.
+
 ### Nube configs are modules under `modules/environments`
 Each nube's configuration is now one module, `modules.environments.<name>`, which an
 inline nube can list directly. The nube flakes remain and wrap their environment. An

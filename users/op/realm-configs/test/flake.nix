@@ -8,15 +8,28 @@
     suffix = "-nube";
     branch = "unstable";
     adminName = "qixos-admin";
-    repoPath = "git+https://github.com/originalposter/qixos-community?ref=${branch}";
+    # What every cluster's nubes are built from. A cluster adds what only it needs.
+    inputs = {
+      nixpkgs = "nixpkgs/nixos-26.11";
+      qixCore = "git+https://github.com/originalposter/qixos?ref=unstable";
+      community = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op";
+    };
+    # This checkout, sent to the template on every switch.
+    local = { path = "../.."; };
+
+    # A nube's configuration: one environment, taken from the cluster input `from`, and
+    # this realm's own values beside it.
+    env = from: environment: values: i: {
+      modules = [ i.${from}.nixosModules.modules.environments.${environment} values ];
+      specialArgs.inputs = i;
+    };
   in {
     # qixosConfigurations describes the qubes part of the qixOS configuration.
     # It contains a set of nix qubes (nubes) clusters. Each cluster contains
     # 1 template and a set of app VMs that depend on that template.
-    # This configuration only describes the VM specific parts of the nubes.
-    # It does not contain the configuration that is applied *inside* of the VM.
-    # That part is relegated to the configuration pointed to by the `flakeUrl`
-    # field of the cluster template.
+    # Each nube's `properties` describe the VM. Its `nube` is the configuration applied
+    # *inside* of the VM: a function from the cluster's `inputs` to NixOS modules, which
+    # only the template calls.
     qixosConfigurations.testy = {
       # The qubes tag which signifies the qube is managed by the qixos-rebuild runner
       # recommended is `created-by-<qixos-rebuild runner name>` since this is automatically
@@ -31,14 +44,13 @@
       baseTemplate = "${adminName}-base-template";
 
       nubeClusters."${prefix}template-test${suffix}" = {
+        inputs = inputs // { inherit local; home-manager = "github:nix-community/home-manager"; };
+
         template = {
           properties = {
             label = "red";
           };
-          localFlake = {
-            path = "./users/op/nubes/appvms/test";
-            output = "qixosTemplateConfigurations.test";
-          };
+          nube = env "local" "test-template" { };
           deleteOnRemoval = true;
         };
 
@@ -47,10 +59,7 @@
             label = "red";
             netvm = "sys-net";
           };
-          localFlake = {
-            path = "./users/op/nubes/appvms/test";
-            output = "qixosAppConfigurations.test";
-          };
+          nube = env "local" "test" { qubesSplitSsh.vault = "split-ssh-nube"; };
           deleteOnRemoval = true;
         };
 
@@ -59,10 +68,7 @@
             label = "red";
             netvm = "sys-net";
           };
-          remoteFlake = {
-            url = "${repoPath}&dir=users/op/nubes/appvms/test";
-            output = "qixosAppConfigurations.test";
-          };
+          nube = env "community" "test" { qubesSplitSsh.vault = "split-ssh-nube"; };
           deleteOnRemoval = true;
         };
 
@@ -72,10 +78,7 @@
             netvm = "sys-net";
           };
 
-          remoteFlake = {
-            url = "${repoPath}&dir=users/op/nubes/appvms/discord";
-            output = "qixosAppConfigurations.default";
-          };
+          nube = env "community" "discord" { };
           deleteOnRemoval = true;
         };
 
