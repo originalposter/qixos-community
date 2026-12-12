@@ -3,8 +3,7 @@
     QixOS management qube for the test suite.
 
     The production admin plus ssh access over qrexec, so a dev nube can drive it.
-    Shares standalones/qixos-admin's configuration through the blueprints.qixos-admin
-    module and adds only what differs.
+    Its configuration is modules/environments/qixos-admin-test.nix.
 
     Do not point a production admin's QIXOS_ADMIN_FLAKE at this config. It runs an
     sshd, and qixos core puts the primary account in `wheel` with passwordless sudo,
@@ -33,35 +32,14 @@
   {
     qixosStandaloneConfigurations.default = qixCore.lib.mkNubeStandalone { inherit nixpkgs; } {
       modules = [
-        ({ pkgs, ...}: {
-          environment.systemPackages = with pkgs; [
-            python3
-          ];
-        })
-
-        (opQixCommunity.nixosModules.modules.blueprints.qixos-admin { inherit qixCore; })
-
-        opQixCommunity.nixosModules.modules.qubes-ssh-server
+        opQixCommunity.nixosModules.modules.environments.qixos-admin-test
         {
-          qubesSshServer = {
-            enable = true;
-            authorizedKeys = [
-              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHrgdgAPOL58FlemsViJsw3DCphpQXWLuiNMasXECwPO claude@dev-nube"
-            ];
-          };
+          qubesSshServer.authorizedKeys = [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHrgdgAPOL58FlemsViJsw3DCphpQXWLuiNMasXECwPO claude@dev-nube"
+          ];
         }
-
-        # The client half too: the runner reaches into test nubes over the same
-        # transport, so in-nube tests need no qrexec service of their own.
-        opQixCommunity.nixosModules.modules.qubes-ssh-client
-        { qubesSshClient.enable = true; }
-
-        # No qubesSplitSsh here on purpose. The vault it would point at belongs to the
-        # production cluster, and a test admin should not depend on anything outside
-        # its own management tag.
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
       ];
+      specialArgs.inputs = { inherit qixCore; };
     };
 
     nixosConfigurations.default = self.qixosStandaloneConfigurations.default.nixosConfigurations.default;

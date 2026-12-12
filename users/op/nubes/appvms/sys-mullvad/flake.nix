@@ -1,7 +1,7 @@
 {
   description = ''
     sys-mullvad: the netvm that sends other qubes through Mullvad. See
-    modules/blueprints/mullvad-netvm.nix.
+    modules/features/mullvad-netvm.
   '';
 
   inputs = {
@@ -20,10 +20,7 @@
     # or sys-net.
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.blueprints.mullvad-netvm
-        { services.mullvad-vpn.gui.enable = true; }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.sys-mullvad
       ];
     };
   };

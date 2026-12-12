@@ -26,13 +26,13 @@
 
     # Enabled here rather than per config, so any smoke test nube can be asked for its tests.
     sharedModules = [
-      opQixCommunity.nixosModules.modules.blueprints.basic-template
+      opQixCommunity.nixosModules.modules.profiles.basic-template
       ../../in-nube
       { qixosTests.enable = true; }
     ];
 
     sshServer = [
-      opQixCommunity.nixosModules.modules.qubes-ssh-server
+      opQixCommunity.nixosModules.modules.features.qubes-ssh.server
       {
         qubesSshServer = {
           enable = true;
@@ -115,11 +115,11 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.qix-pw.receiver
+        opQixCommunity.nixosModules.modules.features.qix-pw.receiver
         # Both halves in one nube. They are not wired to each other: the menu's tests
         # stand in for qrexec rather than calling across, so this costs a build and
         # saves a second qube.
-        opQixCommunity.nixosModules.modules.qix-pw.menu
+        opQixCommunity.nixosModules.modules.features.qix-pw.menu
         {
           qixPw.enable = true;
         }
@@ -152,7 +152,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.evq.packages.qubes-gpg-split.server
+        opQixCommunity.nixosModules.modules.features.qubes-gpg-split.server
         ({ pkgs, ... }: {
           qubes.gpgSplitServer.enable = true;
 
@@ -165,11 +165,11 @@
     # address, so it needs no client and no ConnectTCP policy.
     qixosAppConfigurations.configVault = qixCore.lib.mkNubeApp {
       modules = [
-        opQixCommunity.nixosModules.modules.blueprints.config-vault
+        opQixCommunity.nixosModules.modules.features.config-vault
 
         ({ pkgs, config, ... }: {
           # Stands in for the one-time `git init` a real vault gets, with a worktree
-          # because editing in place is the point of the vault. The blueprint
+          # because editing in place is the point of the vault. The profile
           # deliberately creates no repos, so the suite provides its own fixture, which
           # is what the in-nube tests fetch.
           systemd.services.test-config-vault-repo = {
@@ -226,9 +226,9 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.backup.client
-        opQixCommunity.nixosModules.modules.backup.repo
-        opQixCommunity.nixosModules.modules.backup.key
+        opQixCommunity.nixosModules.modules.features.backup.client
+        opQixCommunity.nixosModules.modules.features.backup.repo
+        opQixCommunity.nixosModules.modules.features.backup.key
         ({ pkgs, config, ... }: {
           qixosBackup.enable = true;
           qixosBackupRepo.enable = true;

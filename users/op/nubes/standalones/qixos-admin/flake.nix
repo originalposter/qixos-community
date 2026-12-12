@@ -21,18 +21,10 @@
 
     qixosStandaloneConfigurations.default = qixCore.lib.mkNubeStandalone { inherit nixpkgs; } {
       modules = [
-        (opQixCommunity.nixosModules.modules.blueprints.qixos-admin { inherit qixCore; })
-
-        opQixCommunity.nixosModules.modules.qubes-split-ssh-client
-        {
-          qubesSplitSsh = {
-            enable = true;
-            vault = "split-ssh-nube";
-          };
-        }
-
-        opQixCommunity.nixosModules.modules.blueprints.basic-template
+        opQixCommunity.nixosModules.modules.environments.qixos-admin
+        { qubesSplitSsh.vault = "split-ssh-nube"; }
       ];
+      specialArgs.inputs = { inherit qixCore; };
     };
 
     nixosConfigurations.default = self.qixosStandaloneConfigurations.default.nixosConfigurations.default;

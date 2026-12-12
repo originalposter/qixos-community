@@ -23,14 +23,14 @@
     # These are the modules nubes/smoke gives its template. The shared template's system
     # then stays the same whichever of the two scenarios last switched it.
     smoke = i: [
-      i.community.nixosModules.modules.qubes-ssh-server
+      i.community.nixosModules.modules.features.qubes-ssh.server
       {
         qubesSshServer = {
           enable = true;
           authorizedKeys = [ adminKey ];
         };
       }
-      i.community.nixosModules.modules.blueprints.basic-template
+      i.community.nixosModules.modules.profiles.basic-template
       "${i.community}/tests/in-nube"
       { qixosTests.enable = true; }
     ];

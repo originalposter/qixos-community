@@ -25,12 +25,12 @@
     # FIXME: This should not be hard-coded - it should be provisioned somehow
     adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGEbNDM5L7K4wY8CWsvY72UflD7k44Ym3C5uMy6ydBE qixos-admin-test";
 
-    sharedModules = [ opQixCommunity.nixosModules.modules.blueprints.basic-template ];
+    sharedModules = [ opQixCommunity.nixosModules.modules.profiles.basic-template ];
 
     # ssh on both, so the demo can be inspected from the admin when something does not
     # behave. Not required by the demo itself.
     reachable = [
-      opQixCommunity.nixosModules.modules.qubes-ssh-server
+      opQixCommunity.nixosModules.modules.features.qubes-ssh.server
       {
         qubesSshServer = {
           enable = true;
@@ -44,7 +44,7 @@
     #
     # The key has no passphrase. That keeps the demo to one prompt, dom0's, but it also
     # means gpg-agent never asks for anything, so this does not exercise the graphical
-    # pinentry the blueprint switched to. Put a passphrase on a key here if that is what
+    # pinentry the profile switched to. Put a passphrase on a key here if that is what
     # you want to check.
     #
     # Entries are named `<service>+<username>` except the last, which is there to show
@@ -134,7 +134,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.blueprints.password
+        opQixCommunity.nixosModules.modules.profiles.password
         fixtureStore
       ] ++ reachable ++ sharedModules;
     };
@@ -143,7 +143,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.qix-pw.receiver
+        opQixCommunity.nixosModules.modules.features.qix-pw.receiver
         {
           qixPwReceiver = {
             enable = true;
@@ -168,7 +168,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.evq.packages.qubes-gpg-split.server
+        opQixCommunity.nixosModules.modules.features.qubes-gpg-split.server
         { qubes.gpgSplitServer.enable = true; }
         fixtureKey
 
@@ -184,7 +184,7 @@
       directBuild = { inherit nixpkgs; };
 
       modules = [
-        opQixCommunity.nixosModules.modules.evq.packages.qubes-gpg-split.client
+        opQixCommunity.nixosModules.modules.features.qubes-gpg-split.client
         {
           qubes.gpgSplitClient = {
             enable = true;
