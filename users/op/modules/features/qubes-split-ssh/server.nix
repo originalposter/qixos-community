@@ -27,7 +27,7 @@ in
     autoKeyDirs = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
-      example = [ "/home/user/.ssh/keys" ];
+      example = [ "/home/user/.ssh/auto-keys" ];
       description = "Directories whose keys sign without asking, for a vault serving something unattended. Empty by default, so no key signs unasked unless a config says so.";
     };
   };

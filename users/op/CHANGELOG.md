@@ -20,6 +20,10 @@ The modules that were directly under `modules/` moved to `modules/features/`, so
 `qix-pw`. `config-vault`, `forgejo` and `mullvad-netvm` moved there too, out of what was
 `blueprints`, and are now `features.<name>`.
 
+The split-ssh vault serves both kinds of key: those in `~/.ssh/keys` ask before every
+use and those in `~/.ssh/auto-keys` sign without asking. `environments.split-ssh-auto` is
+gone and `split-ssh-auto-nube` uses `environments.split-ssh`.
+
 `modules/blueprints` is now `modules/profiles`, so `modules.blueprints.<name>` is
 `modules.profiles.<name>`. The entries below use the new name.
 

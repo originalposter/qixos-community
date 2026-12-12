@@ -21,6 +21,7 @@ in
     ../../features/qubes-split-ssh/client.nix
   ];
 
+  # `qubesSplitSsh.vault` has no default: the nube names its ssh key vault.
   qubesSplitSsh.enable = lib.mkDefault true;
 
   home-manager = {
