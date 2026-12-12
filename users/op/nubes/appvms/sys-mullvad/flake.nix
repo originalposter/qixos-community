@@ -16,7 +16,7 @@
 
   outputs = { self, opQixCommunity, qixCore, ... }:
   {
-    # In the outer config, `providesNetwork = true` and a netvm of its own, sys-firewall
+    # In the realm config, `providesNetwork = true` and a netvm of its own, sys-firewall
     # or sys-net.
     qixosAppConfigurations.default = qixCore.lib.mkNubeApp {
       modules = [

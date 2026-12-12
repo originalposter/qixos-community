@@ -33,7 +33,7 @@
     nixosModules = {
       modules = importNixFiles (path: path) ./modules;
       nubes = importNixFiles import ./nubes;
-      outer-configs = importNixFiles import ./outer-configs;
+      realm-configs = importNixFiles import ./realm-configs;
     };
   };
 }

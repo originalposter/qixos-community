@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A qube whose netvm is a nube reaches the network through it, and only while it should.
 
-The nube is a netvm by providesNetwork in the outer config alone. Checked in order: the
+The nube is a netvm by providesNetwork in the realm config alone. Checked in order: the
 downstream reaches the network; the netvm's firewall daemon is still running afterwards,
 since a daemon that exits removes its rules; the forwarding gate opened only after the
 netvm's switch to its own configuration; and with the daemon stopped and ip_forward forced

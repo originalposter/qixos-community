@@ -1,6 +1,6 @@
 {
   description = ''
-    Outer config for the smoke scenario: one template, one AppVM, owned by the test
+    Realm config for the smoke scenario: one template, one AppVM, owned by the test
     admin. Applying this twice with no change between is the suite's first test.
     '';
 

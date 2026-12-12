@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """qixos-rebuild relock re-locks a vault flake built from refs/qixos/live.
 
-The fixture is a repo in the vault holding a flake with a stale lock, which the outer
+The fixture is a repo in the vault holding a flake with a stale lock, which the realm
 config names with ref=refs/qixos/live. After a relock it holds a real lock, fetched by a
 disposable and written into the vault's worktree. Which flakes are left alone is for
 qixos core's unit tests.
@@ -11,7 +11,7 @@ setup. Without the first the relock exits 1 saying dom0 refused; without the sec
 vault's log says the disposable call failed with 126. It runs the qixos-rebuild on PATH,
 which needs `relock` (see QIXCORE in the README); without it the relock exits 2.
 
-usage: vault_relocks_live_flakes.py <vault> <outer-config>
+usage: vault_relocks_live_flakes.py <vault> <realm-config>
 """
 import json
 import subprocess
@@ -19,7 +19,7 @@ import sys
 
 import harness
 
-# Must match the urls in the outer config this is given.
+# Must match the urls in the realm config this is given.
 REPO = "config-vault/relock-fixture"
 
 # Small, and git rather than github:, so the fetch costs nothing against GitHub's API
@@ -80,7 +80,7 @@ def lock_in_vault(vm, flake_dir):
 
 def main(argv):
     if len(argv) != 3:
-        print(f"usage: {argv[0]} <vault> <outer-config>", file=sys.stderr)
+        print(f"usage: {argv[0]} <vault> <realm-config>", file=sys.stderr)
         return 2
     vm, outer_config = argv[1:]
 

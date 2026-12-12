@@ -1,6 +1,6 @@
 # The split-gpg backend: the qube that holds the private keys and serves
 # signing/decryption to other qubes over qrexec. It should have no netvm --
-# nothing here enforces that, it belongs in the outer config.
+# nothing here enforces that, it belongs in the realm config.
 #
 # dom0 must also be told to permit qubes.Gpg from each client qube; qixos-rebuild
 # does not manage application policy. See this directory's README.

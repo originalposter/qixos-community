@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A nube's qubes-level properties are what the outer config declared.
+"""A nube's qubes-level properties are what the realm config declared.
 
 Every expected value here must differ from the qubes default for that property. A value
 that matches the default proves nothing: apply would set nothing, and qvm-prefs would
@@ -14,7 +14,7 @@ import sys
 def cleanup(vm):
     """Remove the qube this test created.
 
-    By name, not by reconciling to an empty outer config. Reconciling to empty is
+    By name, not by reconciling to an empty realm config. Reconciling to empty is
     scoped to the management tag, not to a scenario, so it would also destroy
     every other qube this admin manages.
     """

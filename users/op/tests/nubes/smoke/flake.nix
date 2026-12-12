@@ -104,7 +104,7 @@
     # The other half: a nube that fits, several of which do not fit together. Evaluated
     # by a nix of its own this one peaks at 1.0 GB, and a template with four of them in
     # one evaluation at 4.2 GB, both measured with nix 2.34 against nixos-unstable. The
-    # sequenced cluster in outer-configs/oom sizes its template between the two.
+    # sequenced cluster in realm-configs/oom sizes its template between the two.
     qixosAppConfigurations.oomModerate = evaluationHeavy 10000;
 
     # In this flake rather than one of its own so it joins the smoke cluster: an AppVM
@@ -204,7 +204,7 @@
       ] ++ sshServer ++ sharedModules;
     };
 
-    # Two of these are created from the outer config, and the ssh host key tests use
+    # Two of these are created from the realm config, and the ssh host key tests use
     # them as a pair: one is rebooted to see whether it keeps its keys, and the two are
     # compared against each other and against their template. Nothing but sshd, so a
     # failure is about host keys and not about whatever else a nube was carrying.
