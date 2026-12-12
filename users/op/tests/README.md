@@ -119,7 +119,8 @@ belong in the `55-` file: a production admin has no reason to start disposables.
 
 The fourth and fifth are for `vault-relocks-live-flakes`: the admin asking the vault
 to re-lock, and the vault having that done in a disposable. The sixth is for
-`admin-relocks-a-local-flake`, the admin calling the disposable itself. `test-smoke-nube`
+`admin-relocks-a-local-flake` and `admin-relocks-an-inline-family`, the admin calling the
+disposable itself. `test-smoke-nube`
 is the lock nube because it already has a netvm and `templateForDispvms`, so the suite
 builds nothing extra for it.
 
@@ -384,6 +385,7 @@ above). They run last.
 
 - `vault-relocks-live-flakes` - `qixos-rebuild relock` re-locks a vault flake built from `refs/qixos/live`, read from the never-applied `relock` realm config in `realm-configs/smoke`
 - `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an realm config the test makes
+- `admin-relocks-an-inline-family` - `qixos-rebuild relock --input` moves one input of an inline family's lock and keeps the others, from a realm config the test makes
 
 ### inline
 
@@ -397,6 +399,9 @@ that knows inline clusters, on the admin and on the template.
   a configuration written in the realm config, and runs the shared in-nube tests
 - `inline-config-reaches-the-nube` - declared by that configuration with the file it
   checks for
+- `template-starts-from-the-admins-lock` (nube test, admin) - a switch without `--update`
+  leaves the template's lock at the pin in `families/test-smoke-template.lock`, a commit
+  that does not exist, which the scenario's own `--update` apply had moved off
 
 ### broken-appvm
 

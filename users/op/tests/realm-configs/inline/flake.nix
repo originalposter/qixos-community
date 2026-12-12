@@ -47,6 +47,9 @@
           # QIXCORE=... ./to-test-admin points this at the core it ships.
           qixCore = { url = "git+https://github.com/originalposter/qixos?ref=unstable"; };
           community = { path = "../../.."; };
+          # No nube uses this one. families/test-smoke-template.lock pins it to a commit
+          # that does not exist, which only a template that starts from that lock keeps.
+          fixture = { url = "git+https://github.com/nix-systems/default"; flake = false; };
         };
 
         template = {

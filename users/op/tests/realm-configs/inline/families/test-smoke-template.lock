@@ -1,0 +1,25 @@
+{
+  "nodes": {
+    "fixture": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1,
+        "narHash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "rev": "1111111111111111111111111111111111111111",
+        "type": "git",
+        "url": "https://github.com/nix-systems/default"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/nix-systems/default"
+      }
+    },
+    "root": {
+      "inputs": {
+        "fixture": "fixture"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
