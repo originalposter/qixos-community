@@ -395,6 +395,9 @@ flakes, not both. It runs right after smoke, whose template it takes over until 
 apply of smoke, so that template already runs the core under test. Needs a qixos core
 that knows inline clusters, on the admin and on the template.
 
+- `admin-switches-itself` (admin test) - the realm config declares `admin`. Writes a value
+  no earlier run used into the admin's config, switches the admin alone, and reads the
+  value back from the running system, so a run cannot pass on what an earlier one left
 - `inline-nube` (nube test, in-nube, `test-inline-nube`) - the AppVM boots and switches to
   a configuration written in the realm config, and runs the shared in-nube tests
 - `inline-config-reaches-the-nube` - declared by that configuration with the file it

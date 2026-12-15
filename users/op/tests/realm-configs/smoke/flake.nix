@@ -33,9 +33,6 @@
         };
   in {
     qixosConfigurations.smoke = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
-
       # A standalone nube, kept between runs like the template below: no deleteOnRemoval,
       # so other scenarios' applies leave it and its own store keeps its closure, and only
       # what changed is rebuilt. It boots its own configuration rather than switching to
@@ -313,8 +310,6 @@
     # Never applied. `smoke/vault-relocks-live-flakes` runs `qixos-rebuild relock`
     # on it, and the url names the fixture repo that test makes in the vault.
     qixosConfigurations.relock = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
       standaloneNubes."${prefix}relock" = {
         properties.label = "red";
         remoteFlake = {

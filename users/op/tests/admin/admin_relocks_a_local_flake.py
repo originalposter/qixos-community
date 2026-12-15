@@ -21,8 +21,6 @@ from vault_relocks_live_flakes import FLAKE, STALE_LOCK, STALE_REV
 OUTER = """{
   outputs = { ... }: {
     qixosConfigurations.local = {
-      managementTag = "created-by-qixos-admin-test";
-      baseTemplate = "qixos-admin-test-base-template";
       standaloneNubes.test-smoke-relock-local = {
         properties.label = "red";
         localFlake = { path = "nube"; output = "unused"; };

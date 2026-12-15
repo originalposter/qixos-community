@@ -46,9 +46,6 @@
     # A cluster of its own rather than more AppVMs on the one below, whose apply is
     # meant to fail.
     qixosConfigurations.sequenced = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
-
       nubeClusters."${prefix}seq-template" = {
         template = {
           properties = {
@@ -78,9 +75,6 @@
     };
 
     qixosConfigurations.oom = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
-
       nubeClusters."${prefix}template" = {
         template = {
           properties = {

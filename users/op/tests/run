@@ -301,6 +301,10 @@ SCENARIOS = [
         name="inline",
         setup=INLINE,
         tests=[
+            ("admin-switches-itself", lambda: admin_test(
+                "./users/op/tests/admin/admin_switches_itself.py",
+                INLINE,
+            )),
             ("inline-nube", lambda: nube_tests("test-inline-nube")),
             # Switches the template again, so it comes after the nube's own tests.
             ("template-starts-from-the-admins-lock", lambda: admin_test(
