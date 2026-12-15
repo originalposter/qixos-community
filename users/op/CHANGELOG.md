@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Realm configs drop the base template and the tag
+Every realm config here drops `managementTag` and `baseTemplate`, which `qixos-rebuild` no
+longer takes. None of them names the seed template, so each expects it to be called
+`<admin>-seed-template`. They need an admin on a `qixCore` that knows `seedTemplate`.
+
+An install whose seed template is still `<admin>-base-template` has the admin make the new
+one, in two applies:
+
+1. Add these to the realm config and run `qixos-rebuild apply --no-switch`. The family's
+   config is a placeholder that is never built.
+
+       seedTemplate.name = "<admin>-base-template";
+       nubeFamilies."<admin>-seed-template" = {
+         template = { properties.label = "black"; remoteFlake = { url = "github:example/unused"; output = "unused"; }; };
+         appVms = { };
+       };
+
+2. Remove both again and apply.
+
+Do not rename the qube in dom0, since the clone that a rename makes loses the
+`created-by-<admin>` tag.
+
 ### The realm configs configure their nubes inline
 `realm-configs/example`, `gaia`, `stronghold` and `test` no longer point each nube at a nube
 flake. Each cluster lists its `inputs`, and each nube has a `nube` function that returns an

@@ -34,19 +34,41 @@
       "${i.community}/tests/in-nube"
       { qixosTests.enable = true; }
     ];
+
+    # The versions every nube here is built with, the admin included.
+    pins = {
+      # This is the nixpkgs that nubes/smoke's lock pins, so the shared template holds
+      # one nixpkgs. Change it when that lock moves.
+      nixpkgs = "https://releases.nixos.org/nixos/26.11/nixos-26.11.743.3fa8acbc070d/nixexprs.tar.zst";
+      # QIXCORE=... ./to-test-admin points this at the core it ships.
+      qixCore = { url = "git+https://github.com/originalposter/qixos?ref=unstable"; };
+      community = { path = "../../.."; };
+    };
   in {
     qixosConfigurations.inline = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
+      # The test admin, which this scenario's apply switches. Keep these the modules of
+      # nubes/standalones/qixos-admin-test, or the dev nube loses its ssh into the admin.
+      admin = {
+        properties.label = "black";
+        inputs = pins;
+        nube = i: {
+          modules = [
+            i.community.nixosModules.modules.environments.qixos-admin-test
+            {
+              qubesSshServer.authorizedKeys = [
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHrgdgAPOL58FlemsViJsw3DCphpQXWLuiNMasXECwPO claude@dev-nube"
+              ];
+              # admin-switches-itself writes a new value here before it switches, and
+              # then reads it back from the running system.
+              environment.etc."qixos-test/admin-marker".source = ./families/${adminName}/marker;
+            }
+          ];
+          specialArgs.inputs = i;
+        };
+      };
 
       nubeClusters."test-smoke-template" = {
-        inputs = {
-          # This is the nixpkgs that nubes/smoke's lock pins, so the shared template holds
-          # one nixpkgs. Change it when that lock moves.
-          nixpkgs = "https://releases.nixos.org/nixos/26.11/nixos-26.11.743.3fa8acbc070d/nixexprs.tar.zst";
-          # QIXCORE=... ./to-test-admin points this at the core it ships.
-          qixCore = { url = "git+https://github.com/originalposter/qixos?ref=unstable"; };
-          community = { path = "../../.."; };
+        inputs = pins // {
           # No nube uses this one. families/test-smoke-template.lock pins it to a commit
           # that does not exist, which only a template that starts from that lock keeps.
           fixture = { url = "git+https://github.com/nix-systems/default"; flake = false; };

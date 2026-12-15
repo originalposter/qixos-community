@@ -33,18 +33,6 @@
     # *inside* of the VM: a function from the cluster's `inputs` to NixOS modules, which
     # only the template calls.
     qixosConfigurations.example = {
-      # The qubes tag which signifies the qube is managed by the qixos-rebuild runner
-      # recommended is `created-by-<qixos-rebuild runner name>` since this is automatically
-      # set by qubes on any qube created by this qube and is unforgeable
-      managementTag = "created-by-${adminName}";
-      # Name of the template to clone when creating new templates.
-      # It is not very important which qube this is since it will run `nixos-rebuild switch`
-      # and completely overwrite its own config. However it will keep cached things in /nix/store
-      # until those are cleaned up.
-      #
-      # It is important that it has the `managementTag` attached to it.
-      baseTemplate = "${adminName}-base-template";
-
       # In this config we just have 1 template which these nubes share.
       nubeClusters."${prefix}shared-template${suffix}" = {
         inherit inputs;

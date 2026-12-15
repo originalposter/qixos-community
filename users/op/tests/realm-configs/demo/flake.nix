@@ -48,9 +48,6 @@
     adminName = "qixos-admin-test";
   in {
     qixosConfigurations.demo = {
-      managementTag = "created-by-${adminName}";
-      baseTemplate = "${adminName}-base-template";
-
       nubeClusters."${prefix}template" = {
         template = {
           properties = {
