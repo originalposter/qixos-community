@@ -62,11 +62,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797104656,
-        "narHash": "sha256-Z9I507bMoMnT7ofM2S5LWhroAk6xG9BPfg76eor+cI0=",
+        "lastModified": 1797347749,
+        "narHash": "sha256-ztmtq0j0YUhRva5/Du+YBNNbTuY3ZW1vAqVT4+jDawg=",
         "ref": "unstable",
-        "rev": "40a8ae8ec0f4f2a9ec3bdd3263a10c2e45f9ae35",
-        "revCount": 135,
+        "rev": "e9f993923ab9142d73a2652247c5d33a1ab202dd",
+        "revCount": 142,
         "type": "git",
         "url": "https://github.com/originalposter/qixos"
       },
