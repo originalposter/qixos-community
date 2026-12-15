@@ -15,7 +15,7 @@
   let
     adminName = "qixos-admin-test";
     # The key nubes/smoke authorizes, so the runner reaches this nube the same way.
-    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGEbNDM5L7K4wY8CWsvY72UflD7k44Ym3C5uMy6ydBE qixos-admin-test";
+    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOeCCIMMNOjwlQFci5tqlTGJjZV3vnNeZIce2GoiGwkt qixos-admin-test";
 
     # This is written once and used both as the qube's name and inside its configuration.
     nubeName = "test-inline-nube";

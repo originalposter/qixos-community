@@ -22,7 +22,7 @@
   let
     # The runner reaches nubes as qixos-admin-test, so this is that qube's key.
     # FIXME: This should not be hard-coded - it should be provisioned somehow
-    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGEbNDM5L7K4wY8CWsvY72UflD7k44Ym3C5uMy6ydBE qixos-admin-test";
+    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOeCCIMMNOjwlQFci5tqlTGJjZV3vnNeZIce2GoiGwkt qixos-admin-test";
 
     # Enabled here rather than per config, so any smoke test nube can be asked for its tests.
     sharedModules = [

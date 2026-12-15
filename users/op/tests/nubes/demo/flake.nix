@@ -23,7 +23,7 @@
   outputs = { self, nixpkgs, opQixCommunity, qixCore, ... }:
   let
     # FIXME: This should not be hard-coded - it should be provisioned somehow
-    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGEbNDM5L7K4wY8CWsvY72UflD7k44Ym3C5uMy6ydBE qixos-admin-test";
+    adminKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOeCCIMMNOjwlQFci5tqlTGJjZV3vnNeZIce2GoiGwkt qixos-admin-test";
 
     sharedModules = [ opQixCommunity.nixosModules.modules.profiles.basic-template ];
 
