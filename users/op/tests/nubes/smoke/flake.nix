@@ -83,8 +83,11 @@
     # nube's is irreducible, so this keeps provoking a kill even if nubes are later
     # built one at a time.
     #
-    # ENTRIES wants tuning against a real run, the same way the template's memory does.
-    qixosAppConfigurations.oomHeavy = evaluationHeavy 20000;
+    # Sized for about twice what the oom scenario's template can hold, 600 MB pinned and
+    # 1 GB of swap, so it still overshoots after a nix release that evaluates leaner.
+    # Evaluated on its own with nix 2.35 against nixos-26.11, it takes about 0.7 GB plus
+    # 28 MB per 1000 entries, and at 80000 it was killed under a 2.6 GB cgroup cap.
+    qixosAppConfigurations.oomHeavy = evaluationHeavy 80000;
 
     # A nube that cannot be built, so that a switch has one AppVM fail beside healthy ones.
     # An assertion rather than a syntax error so the failure is the AppVM's own
