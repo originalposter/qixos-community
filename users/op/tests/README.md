@@ -363,6 +363,13 @@ well as after, or a nube that never resolved would pass it.
 
 - `dns-survives-activation` - a nube's /etc/resolv.conf and its systemd-resolved both use the qubes nameservers, before and after its configuration is activated
 
+**escaped evaluation** (template test, admin, `test-smoke-template`). Runs a stand-in for
+an AppVM config's evaluation that escaped nix in the unit the template's own switch builds
+AppVMs in, so it needs no nix bug and tests what that switch ships. Applies nothing, and
+boots the template.
+
+- `escaped-evaluation-leaves-nothing-behind` - once the unit is gone, nothing the stand-in wrote and none of its processes is left, and it could not reach an abstract socket outside the unit, the qrexec agent, qubesdb or the system bus
+
 **standalone** (nube test, in-nube, `test-smoke-standalone`). A standalone nube on the
 smoke template's configuration, kept between runs so only what changed is rebuilt. It boots
 its own configuration rather than switching to one, so its AppVM switch has nothing to do
@@ -414,6 +421,8 @@ template rather than cloning one, and clears the template's built AppVMs first s
 anything it finds afterwards was built by the switch under test.
 
 - `one-broken-appvm-leaves-its-siblings-built` - an AppVM that fails to build leaves its siblings built and itself unbuilt, instead of failing the whole cluster
+- `appvm-flake-cannot-read-the-templates-private-volume` - an AppVM's own flake naming a directory in the template's `/rw` as a flake input does not get it copied into the store, while a world-readable one beside it does. Applies the smoke template with that AppVM alone
+- `inline-input-cannot-read-the-templates-private-volume` - the same for a flake an inline family has as an input, which the template locks as root. Applies the inline family with that input, without the admin
 
 ### properties
 

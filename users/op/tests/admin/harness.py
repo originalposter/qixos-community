@@ -55,15 +55,15 @@ SSH_OPTS = [
 ]
 
 
-def ssh(vm, *command):
-    """Run a command in a nube over the qrexec ssh tunnel.
+def ssh(vm, *command, input=None):
+    """Run a command in a nube over the qrexec ssh tunnel, with `input` on its stdin.
 
     ssh joins its arguments and hands them to the remote login shell, so a single
     multi-line string argument works as a shell script.
     """
     return subprocess.run(
         ["ssh", *SSH_OPTS, f"{vm}.qube", *command],
-        capture_output=True, text=True,
+        capture_output=True, text=True, input=input,
     )
 
 

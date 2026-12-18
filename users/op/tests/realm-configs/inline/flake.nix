@@ -11,7 +11,7 @@
   inputs = {
   };
 
-  outputs = { ... }:
+  outputs = { self, ... }:
   let
     adminName = "qixos-admin-test";
     # The key nubes/smoke authorizes, so the runner reaches this nube the same way.
@@ -110,5 +110,20 @@
         };
       };
     };
+
+    # The family above with a flake that names a directory in the template's /rw as one of
+    # its inputs, and without the admin, so applying it does not switch the test admin.
+    # Applied by `broken-appvm/inline-input-cannot-read-the-templates-private-volume`, and
+    # by nothing else.
+    qixosConfigurations.inlineWithTemplateReader =
+      let
+        base = self.qixosConfigurations.inline;
+        family = base.nubeClusters."test-smoke-template";
+      in
+        builtins.removeAttrs base [ "admin" ] // {
+          nubeClusters."test-smoke-template" = family // {
+            inputs = family.inputs // { reader = { path = "../../nubes/template-reader"; }; };
+          };
+        };
   };
 }
