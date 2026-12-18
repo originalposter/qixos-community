@@ -25,8 +25,6 @@
   programs.git = {
     enable = true;
     settings = {
-      user.name = "op";
-      user.email = "op@qixos.org";
       init.defaultBranch = "master";
       pull.rebase = true;
       alias = {

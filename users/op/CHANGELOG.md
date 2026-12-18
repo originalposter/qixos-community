@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### The dev-nube profile sets no git identity
+`profiles.dev-nube` no longer sets git's `user.name` and `user.email`, so a nube on
+`environments.dev`, `dev-llm`, `qixos-dev` or `review` cannot commit until its config sets
+an identity. Set it beside the environment:
+
+    home-manager.users.user.programs.git.settings.user = { name = "..."; email = "..."; };
+
 ### Realm configs drop the base template and the tag
 Every realm config here drops `managementTag` and `baseTemplate`, which `qixos-rebuild` no
 longer takes. None of them names the seed template, so each expects it to be called

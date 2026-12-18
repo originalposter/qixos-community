@@ -8,9 +8,14 @@
 # LLM tooling lives in the llm-tools profile and language servers in the dev-lsp
 # module, each imported alongside this one by the nubes that want it.
 #
-# The home-manager layer here is op's personal configuration (git identity, nixvim,
-# shell). Anything wanting the tooling without the personal layer should take the
-# system-level parts and leave `home-manager.users` alone.
+# The home-manager layer here is one person's taste (nixvim, shell, git aliases). Anything
+# wanting the tooling without it should take the system-level parts and leave
+# `home-manager.users` alone.
+#
+# The git identity is not set here, since every nube built from this profile would
+# commit as the same person. A nube sets its own beside the environment:
+#
+#   home-manager.users.user.programs.git.settings.user = { name = "..."; email = "..."; };
 { lib, pkgs, inputs, ... }:
 let
   inherit (inputs) home-manager nixvim;
