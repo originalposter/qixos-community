@@ -363,6 +363,13 @@ well as after, or a nube that never resolved would pass it.
 
 - `dns-survives-activation` - a nube's /etc/resolv.conf and its systemd-resolved both use the qubes nameservers, before and after its configuration is activated
 
+**escaped evaluation** (template test, admin, `test-smoke-template`). Runs a stand-in for
+an AppVM config's evaluation that escaped nix in the unit the template's own switch builds
+AppVMs in, so it needs no nix bug and tests what that switch ships. Applies nothing, and
+boots the template.
+
+- `escaped-evaluation-leaves-nothing-behind` - once the unit is gone, nothing the stand-in wrote and none of its processes is left, and it could not reach an abstract socket outside the unit, the qrexec agent, qubesdb or the system bus
+
 **standalone** (nube test, in-nube, `test-smoke-standalone`). A standalone nube on the
 smoke template's configuration, kept between runs so only what changed is rebuilt. It boots
 its own configuration rather than switching to one, so its AppVM switch has nothing to do

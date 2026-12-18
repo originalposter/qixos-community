@@ -240,6 +240,12 @@ SCENARIOS = [
             # Test a generic template as well. Needs to be after the others since this starts
             # and changes the template.
             ("template-nube", lambda: nube_tests("test-smoke-template")),
+            # Boots the template too, and runs what its own switch ships, which this
+            # scenario's apply just installed.
+            ("escaped-evaluation-leaves-nothing-behind", lambda: admin_test(
+                "./users/op/tests/admin/escaped_evaluation_leaves_nothing_behind.py",
+                "test-smoke-template",
+            )),
 
             # A standalone boots its own configuration, so its switch has nothing to switch
             # to and has to succeed regardless.
