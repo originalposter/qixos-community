@@ -307,6 +307,34 @@
           };
         };
 
+    # The smoke template with one AppVM, whose own flake names a directory in the
+    # template's /rw as an input. Applied by
+    # `broken-appvm/appvm-flake-cannot-read-the-templates-private-volume`, and by nothing
+    # else. No other AppVM, so the apply locks only the one under test, and the next
+    # apply of `smoke` brings the rest back.
+    qixosConfigurations.smokeWithTemplateReader =
+      let
+        base = self.qixosConfigurations.smoke;
+        clusterName = "${prefix}template";
+      in
+        base // {
+          nubeClusters = base.nubeClusters // {
+            ${clusterName} = base.nubeClusters.${clusterName} // {
+              appVms."${prefix}reader" = {
+                properties = {
+                  label = "red";
+                  netvm = "none";
+                };
+                localFlake = {
+                  path = "./users/op/tests/nubes/template-reader";
+                  output = "qixosAppConfigurations.reader";
+                };
+                deleteOnRemoval = true;
+              };
+            };
+          };
+        };
+
     # Never applied. `smoke/vault-relocks-live-flakes` runs `qixos-rebuild relock`
     # on it, and the url names the fixture repo that test makes in the vault.
     qixosConfigurations.relock = {

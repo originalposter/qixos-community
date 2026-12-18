@@ -334,6 +334,21 @@ SCENARIOS = [
                 "test-smoke-ssh-a",
                 "test-smoke-ssh-b",
             )),
+            # Each applies for itself, so neither reads what the test above left behind.
+            # --update for the reason the test above gives.
+            ("appvm-flake-cannot-read-the-templates-private-volume", lambda: admin_test(
+                "./users/op/tests/admin/locks_cannot_read_the_templates_private_volume.py",
+                "test-smoke-template",
+                "./users/op/tests/realm-configs/smoke#smokeWithTemplateReader",
+                "--update",
+            )),
+            # No --update: the reader is a shipped directory, which is read again on
+            # every switch along with its inputs.
+            ("inline-input-cannot-read-the-templates-private-volume", lambda: admin_test(
+                "./users/op/tests/admin/locks_cannot_read_the_templates_private_volume.py",
+                "test-smoke-template",
+                "./users/op/tests/realm-configs/inline#inlineWithTemplateReader",
+            )),
         ],
     ),
 

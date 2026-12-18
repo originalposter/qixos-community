@@ -414,6 +414,8 @@ template rather than cloning one, and clears the template's built AppVMs first s
 anything it finds afterwards was built by the switch under test.
 
 - `one-broken-appvm-leaves-its-siblings-built` - an AppVM that fails to build leaves its siblings built and itself unbuilt, instead of failing the whole cluster
+- `appvm-flake-cannot-read-the-templates-private-volume` - an AppVM's own flake naming a directory in the template's `/rw` as a flake input does not get it copied into the store, while a world-readable one beside it does. Applies the smoke template with that AppVM alone
+- `inline-input-cannot-read-the-templates-private-volume` - the same for a flake an inline family has as an input, which the template locks as root. Applies the inline family with that input, without the admin
 
 ### properties
 
