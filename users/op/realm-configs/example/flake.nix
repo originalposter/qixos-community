@@ -19,8 +19,10 @@
       local = { path = "../.."; };
     };
 
-    # The environments name no other nube, so the nubes they reach are named here.
-    names = { qubesSplitSsh.vault = "split-ssh-nube"; qixosBackup.repoNube = "backup-repo-nube"; };
+    # The environments name no other nube, so the nubes they reach are named here. A nube
+    # gets only the names its environment declares an option for.
+    backedUp = { qixosBackup.repoNube = "backup-repo-nube"; };
+    withVault = backedUp // { qubesSplitSsh.vault = "split-ssh-nube"; };
 
     # I like to have a qixos-admin-test for testing things before I deploy them to my real system.
     # It is nice to be able to just change this one variable.
@@ -52,7 +54,7 @@
             label = "green";
           };
 
-          nube = i: { modules = [ i.community.nixosModules.modules.environments.browser names ]; };
+          nube = i: { modules = [ i.community.nixosModules.modules.environments.browser withVault ]; };
 
           # Switching to a config which does not contain a "${prefix}browser${suffix}" nube we will delete this nube.
           deleteOnRemoval = true;
@@ -63,7 +65,7 @@
             label = "blue";
           };
 
-          nube = i: { modules = [ i.community.nixosModules.modules.environments.documents names ]; };
+          nube = i: { modules = [ i.community.nixosModules.modules.environments.documents backedUp ]; };
           deleteOnRemoval = false;
         };
 
