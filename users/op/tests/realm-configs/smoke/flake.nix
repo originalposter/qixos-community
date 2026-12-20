@@ -278,6 +278,24 @@
     qixosConfigurations.smokeWithoutDvm =
       withoutAppVms [ "${prefix}dvm" ];
 
+    # `${prefix}gpg` moved to a family of its own, applied by the same test before the two
+    # above. Both of those declare neither, so they move it back and delete
+    # `${prefix}spare`, which qubes accepts only once nothing uses it as a template. Its
+    # template is a copy of the one above with deleteOnRemoval, and never switched.
+    qixosConfigurations.smokeWithSpareFamily =
+      let
+        withoutGpg = withoutAppVms [ "${prefix}gpg" ];
+        cluster = self.qixosConfigurations.smoke.nubeClusters."${prefix}template";
+      in
+        withoutGpg // {
+          nubeClusters = withoutGpg.nubeClusters // {
+            "${prefix}spare" = cluster // {
+              template = cluster.template // { deleteOnRemoval = true; };
+              appVms."${prefix}gpg" = cluster.appVms."${prefix}gpg";
+            };
+          };
+        };
+
     # `smoke` plus one AppVM that cannot be built. Applied by
     # `broken-appvm/one-broken-appvm-leaves-its-siblings-built`, and by nothing else. The
     # next apply of `smoke` evicts it again.
