@@ -445,7 +445,7 @@ Nube tests, admin. Its own scenario because it applies, and it ends two nubes sh
 its fixture, so it runs alone. All three applies are `--no-switch`. The configs it applies
 are derived from `smoke` in `realm-configs/smoke/flake.nix`.
 
-- `dispvm-template-deletion-is-ordered` - a dispvm template and the nube naming it are removed together in whichever order qubes accepts, and removing the template alone is refused with both left standing
+- `dispvm-template-deletion-is-ordered` - a dispvm template and the nube naming it are removed together in whichever order qubes accepts, and removing the template alone is refused with both left standing; an AppVM moved to a family of its own and back lets apply delete that family's template
 
 ### volumes
 

@@ -413,6 +413,8 @@ SCENARIOS = [
                 SMOKE_DIR,
                 "test-smoke-dvm",
                 "test-smoke-nube",
+                "test-smoke-spare",
+                "test-smoke-gpg",
             )),
         ],
     ),

@@ -10,12 +10,17 @@ pointer. Two configs make the two halves of that:
     refused, and refused before anything is deleted, since a config error should not cost
     a qube.
 
+Both configs also drop a family the test made first, whose one AppVM they move back to the
+smoke family. Qubes will not remove a template an AppVM still uses, so apply has to move
+the AppVM before it deletes the template.
+
 Everything here is qubes-level, so the applies run `--no-switch`. Nothing is booted; the
 qubes only have to exist to be deleted, which is also why the first apply is a fixture
 rather than a dependency on whatever scenario ran before.
 
-usage: dispvm_template_deletion_is_ordered.py <flake-dir> <dispvm-template> <user>
+usage: dispvm_template_deletion_is_ordered.py <flake-dir> <dispvm-template> <user> <spare-template> <moved>
 """
+import atexit
 import subprocess
 import sys
 
@@ -33,11 +38,23 @@ def exists(vm):
     ).returncode == 0
 
 
+def undo_spare_family(spare, moved, home):
+    """Move `moved` home and remove `spare` by hand, if apply left them.
+
+    An apply that deletes before it moves leaves `moved` on `spare`, and every later apply
+    of `smoke` then fails to delete `spare` as well. This keeps that to one red test.
+    """
+    if exists(spare):
+        subprocess.run(["qvm-prefs", moved, "template", home], capture_output=True)
+        subprocess.run(["qvm-remove", "-f", spare], capture_output=True)
+
+
 def main(argv):
-    if len(argv) != 4:
-        print(f"usage: {argv[0]} <flake-dir> <dispvm-template> <user>", file=sys.stderr)
+    if len(argv) != 6:
+        print(f"usage: {argv[0]} <flake-dir> <dispvm-template> <user> <spare-template> "
+              "<moved>", file=sys.stderr)
         return 2
-    flake, dispvm_template, user = argv[1:4]
+    flake, dispvm_template, user, spare, moved = argv[1:6]
 
     # The fixture. A no-op when the fleet is already up, and builds it when it is not.
     fixture = apply(flake, "smoke")
@@ -45,10 +62,19 @@ def main(argv):
         print(f"could not establish the fleet: {fixture.stderr.strip()}", file=sys.stderr)
         return 1
 
-    missing = [vm for vm in (dispvm_template, user) if not exists(vm)]
+    missing = [vm for vm in (dispvm_template, user, moved) if not exists(vm)]
     if missing:
         print(f"apply did not create {', '.join(missing)}, so there is nothing to remove",
               file=sys.stderr)
+        return 1
+
+    home = subprocess.run(["qvm-prefs", moved, "template"],
+                          capture_output=True, text=True).stdout.strip()
+    atexit.register(undo_spare_family, spare, moved, home)
+    spared = apply(flake, "smokeWithSpareFamily")
+    if spared.returncode != 0 or not exists(spare):
+        print(f"could not move {moved} to a family {spare} of its own: "
+              f"{spared.stderr.strip()}", file=sys.stderr)
         return 1
 
     # Refused, and nothing destroyed. Ordered first, while both are still there.
@@ -60,7 +86,7 @@ def main(argv):
 
     # The claim worth making: the refusal happened before any deletion. A check that ran
     # too late would leave one of these gone and still report a non-zero exit.
-    for vm in (dispvm_template, user):
+    for vm in (dispvm_template, user, spare):
         if not exists(vm):
             print(f"the apply was refused but {vm} is gone, so something was deleted "
                   f"before the refusal:\n  {refused.stderr.strip()}", file=sys.stderr)
@@ -69,16 +95,18 @@ def main(argv):
     # Accepted, in whatever order qixos-rebuild works out.
     removed = apply(flake, "smokeWithoutDispvmPair")
     if removed.returncode != 0:
-        print(f"removing {dispvm_template} and {user} together failed: "
+        print(f"removing {dispvm_template}, {user} and {spare} together failed: "
               f"{removed.stderr.strip()}", file=sys.stderr)
         return 1
 
-    left = [vm for vm in (dispvm_template, user) if exists(vm)]
+    left = [vm for vm in (dispvm_template, user, spare) if exists(vm)]
     if left:
-        print(f"{', '.join(left)} survived a config that declares neither", file=sys.stderr)
+        print(f"{', '.join(left)} survived a config that declares none of them",
+              file=sys.stderr)
         return 1
 
-    print(f"{user} then {dispvm_template} removed together, and neither alone")
+    print(f"{user} then {dispvm_template} removed together, and neither alone; "
+          f"{spare} removed once {moved} had left it")
     return 0
 
 
