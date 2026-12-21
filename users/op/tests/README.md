@@ -406,7 +406,9 @@ whose vault it needs, and before inline, whose apply removes the vault again.
 - `vault-edit-reaches-the-nube` - an inline family's input on the vault's `refs/qixos/live`
   is fetched again by a plain switch, so an edit left uncommitted in the vault's worktree
   reaches the AppVM that reads it. Applies `inlineWithVault` from `realm-configs/inline`,
-  which adds the vault to the inline family. Needs the seventh dom0 line.
+  which adds the vault to the inline family. Needs the seventh dom0 line. The AppVM's
+  build also fetches a small GitHub repo with git, under a name new on every run, which
+  tests that nix-daemon fetches through the template's updates proxy.
 
 ### inline
 
