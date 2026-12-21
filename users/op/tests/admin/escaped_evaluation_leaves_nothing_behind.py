@@ -102,7 +102,7 @@ def on_template(token):
         root.connect("\0" + marker)
         with open(__file__) as f:
             source = f.read()
-        printed = switch.run_in_unit(
+        printed, _ = switch.run_in_unit(
             switch.APPVM_UNIT,
             switch.appvm_unit_env(None),
             switch.appvm_command([sys.executable, "-I", "-c", source, "in-unit", marker]),
