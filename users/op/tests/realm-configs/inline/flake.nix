@@ -150,6 +150,17 @@
                 nube = i: nube.nube i // {
                   modules = (nube.nube i).modules ++ [
                     { environment.etc."qixos-test/vault-marker".source = "${i.live}/marker"; }
+                    # A git fetch from nix-daemon through the template's updates proxy. The
+                    # marker in its name is new each run, so neither the template's store nor
+                    # the binary cache has it.
+                    ({ pkgs, lib, ... }: {
+                      environment.etc."qixos-test/git-fetch".source = pkgs.fetchgit {
+                        name = "git-fetch-${lib.removeSuffix "\n" (builtins.readFile "${i.live}/marker")}";
+                        url = "https://github.com/octocat/Hello-World";
+                        rev = "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d";
+                        hash = "sha256-gdkPz7VJ8ZOwJ5oetnuXBXPkkHlOsU7w0PghYjWgpAo=";
+                      };
+                    })
                   ];
                 };
               };

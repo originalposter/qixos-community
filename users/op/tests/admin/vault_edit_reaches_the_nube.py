@@ -11,6 +11,11 @@ runs a plain switch and boots the AppVM. The fetch runs as root in the template'
 unit, so this is also the one test where that unit makes a qrexec call. Each marker is
 random, so nothing an earlier run built can stand in for this run's.
 
+The AppVM also fetches a small repo from GitHub with git, under a name taken from the
+marker, so each switch fetches it again. nix-daemon runs that fetch for the AppVM's build,
+through the template's updates proxy. When it fails, the apply or the switch exits 18 and
+the template's switch.log has git's error.
+
 It needs the smoke scenario's vault, so it runs after smoke, and a dom0 line letting the
 template call qixos.ReadConfigVault on the vault (see the README's setup). Without the
 line the apply fails and the template's switch.log names a refused call.
