@@ -299,9 +299,26 @@ SCENARIOS = [
         ],
     ),
 
+    # Its own scenario because it applies. Right after smoke, whose vault it needs and whose
+    # template already runs the core under test by then, and before inline, whose apply
+    # removes the vault again.
+    Scenario(
+        name="vault",
+        setup=None,
+        tests=[
+            ("vault-edit-reaches-the-nube", lambda: admin_test(
+                "./users/op/tests/admin/vault_edit_reaches_the_nube.py",
+                "./users/op/tests/realm-configs/inline#inlineWithVault",
+                "test-smoke-template",
+                "test-smoke-config-vault",
+                "test-inline-nube",
+            )),
+        ],
+    ),
+
     # A cluster configured inline in the realm config. It takes over smoke's template until
     # the next apply of smoke. It is its own scenario because a cluster cannot be both inline
-    # and built from flakes. It runs right after smoke, so the template already runs the core
+    # and built from flakes. It runs after smoke, so the template already runs the core
     # under test.
     Scenario(
         name="inline",

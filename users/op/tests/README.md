@@ -92,7 +92,7 @@ so a harness anywhere else could not be pulled in by the module whose tests it c
 
 ## Setup: dom0 policy the tester must add
 
-Six lines no config in this repo can install for you, because dom0 policy is dom0's. Put
+Seven lines no config in this repo can install for you, because dom0 policy is dom0's. Put
 them in `/etc/qubes/policy.d/56-qixos-test-ssh.policy`, after the `55-` file `install.sh`
 writes:
 
@@ -103,6 +103,7 @@ qubes.VMShell           * qixos-admin-test         @dispvm:@tag:created-by-qixos
 qixos.RelockConfigVault * qixos-admin-test         test-smoke-config-vault                   allow
 qixos.LockFlakes        * test-smoke-config-vault  @dispvm  allow target=@dispvm:test-smoke-nube
 qixos.LockFlakes        * qixos-admin-test         @dispvm  allow target=@dispvm:test-smoke-nube
+qixos.ReadConfigVault   * test-smoke-template      test-smoke-config-vault                   allow
 ```
 
 The first points *into* the test admin from an ordinary development nube, so driving the
@@ -123,6 +124,9 @@ to re-lock, and the vault having that done in a disposable. The sixth is for
 disposable itself. `test-smoke-nube`
 is the lock nube because it already has a netvm and `templateForDispvms`, so the suite
 builds nothing extra for it.
+
+The seventh is for `vault-edit-reaches-the-nube`: the template fetching a family's input
+from the vault while it switches.
 
 ## Using it
 
@@ -394,11 +398,21 @@ above). They run last.
 - `admin-relocks-a-local-flake` - `qixos-rebuild relock` re-locks a localFlake on the admin, from an realm config the test makes
 - `admin-relocks-an-inline-family` - `qixos-rebuild relock --input` moves one input of an inline family's lock and keeps the others, from a realm config the test makes
 
+### vault
+
+Nube tests, admin. Its own scenario because its test applies. It runs right after smoke,
+whose vault it needs, and before inline, whose apply removes the vault again.
+
+- `vault-edit-reaches-the-nube` - an inline family's input on the vault's `refs/qixos/live`
+  is fetched again by a plain switch, so an edit left uncommitted in the vault's worktree
+  reaches the AppVM that reads it. Applies `inlineWithVault` from `realm-configs/inline`,
+  which adds the vault to the inline family. Needs the seventh dom0 line.
+
 ### inline
 
 Fleet: `realm-configs/inline`, smoke's template and one AppVM, the cluster configured
 inline in the realm config. Its own scenario because a cluster is inline or built from
-flakes, not both. It runs right after smoke, whose template it takes over until the next
+flakes, not both. It runs after smoke, whose template it takes over until the next
 apply of smoke, so that template already runs the core under test. Needs a qixos core
 that knows inline clusters, on the admin and on the template.
 

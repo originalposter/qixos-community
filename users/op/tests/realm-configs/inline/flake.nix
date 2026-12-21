@@ -125,5 +125,46 @@
             inputs = family.inputs // { reader = { path = "../../nubes/template-reader"; }; };
           };
         };
+
+    # The family above with an input from the smoke suite's config vault, on its live ref,
+    # whose marker file test-inline-nube puts in /etc. The vault is one of the family's
+    # AppVMs here, written inline, because applying a family without it would delete it.
+    # Without the admin, so applying it does not switch the test admin. Applied by
+    # `vault/vault-edit-reaches-the-nube`, which makes the repo the url names.
+    qixosConfigurations.inlineWithVault =
+      let
+        base = self.qixosConfigurations.inline;
+        family = base.nubeClusters."test-smoke-template";
+        vault = "test-smoke-config-vault";
+        nube = family.appVms.${nubeName};
+      in
+        builtins.removeAttrs base [ "admin" ] // {
+          nubeClusters."test-smoke-template" = family // {
+            # Without `fixture`: archiving stops at its pin, before `live`, and an AppVM's
+            # build cannot fetch from a vault itself.
+            inputs = builtins.removeAttrs family.inputs [ "fixture" ] // {
+              live = { url = "git+ssh://${vault}.qube/switch-fixture?ref=refs/qixos/live"; flake = false; };
+            };
+            appVms = {
+              ${nubeName} = nube // {
+                nube = i: nube.nube i // {
+                  modules = (nube.nube i).modules ++ [
+                    { environment.etc."qixos-test/vault-marker".source = "${i.live}/marker"; }
+                  ];
+                };
+              };
+              # As smoke has it, which builds it from nubes/smoke instead.
+              ${vault} = {
+                properties = {
+                  label = "red";
+                  netvm = "none";
+                  memory = 400;
+                };
+                nube = i: { modules = smoke i ++ [ i.community.nixosModules.modules.features.config-vault ]; };
+                deleteOnRemoval = true;
+              };
+            };
+          };
+        };
   };
 }
