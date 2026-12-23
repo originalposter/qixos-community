@@ -5,7 +5,7 @@ let
   qubesSplitSshServerScript = pkgs.writeShellApplication {
     name = "${name}";
     text = ''
-      ${pkgs.socat}/bin/socat STDIO "UNIX-CONNECT:$SSH_AUTH_SOCK"
+      ${pkgs.socat}/bin/socat STDIO "UNIX-CONNECT:/run/user/$UID/ssh-agent"
     '';
   };
   qubesSplitSshServer = pkgs.runCommand "${name}" {} ''
