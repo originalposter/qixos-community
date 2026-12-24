@@ -123,9 +123,9 @@ sockets, so its backups can sign with a vault of their own while ssh by hand the
 asks the default.
 
 ### Backups of a nube's private volume
-`backup.client` backs up all of `/rw`, or the directories in `qixosBackup.paths`, with
+`features.backup.client` backs up all of `/rw`, or the directories in `qixosBackup.paths`, with
 restic, when `sudo qixos-backup-restic` is run or, with `qixosBackup.automatic`, every six
-hours from boot, to a repo nube running `backup.repo`, over the qrexec service
+hours from boot, to a repo nube running `features.backup.repo`, over the qrexec service
 `qixos.ResticBackup`, so nubes without a netvm are covered too. The repo nube keeps each
 nube's repository apart by its qrexec name, append-only, in its own private volume by
 default, or on a server given in nix as rclone settings (`storage.settings`), with secrets
@@ -136,7 +136,7 @@ dev-nube, documents, matrix, password-nube, pgp-nube, qixos-dev, review-nube, si
 split-ssh-nube and totp. All but the vaults, password-nube, pgp-nube, split-ssh-nube and
 totp, back up on the timer; the vaults back up when `sudo qixos-backup-restic` is run in
 them. Each needs its password in `/rw/qixos/backup/env` and `sudo qixos-restore` run once
-before it can back up. `backup.key` puts `qixos-backup-key` in the password nube, which
+before it can back up. `features.backup.key` puts `qixos-backup-key` in the password nube, which
 derives every nube's password from one passphrase. The header of `modules/features/backup/repo.nix`
 has the dom0 policy line. A nube does not back up until `sudo qixos-restore` has run in
 it, including a nube that has nothing to restore yet; `sudo qixos-restore --new` does the
@@ -156,7 +156,7 @@ A repo with a worktree can be edited in place with no git knowledge at all:
 nube can build an edit nobody committed. Commit instead and the branch is a normal
 auditable history. Both refs exist; the nube's `remoteFlake.url` picks.
 
-`basic-template` routes `git+ssh://<qube>.qube/<repo>` through the service, so a
+`profiles.basic-template` routes `git+ssh://<qube>.qube/<repo>` through the service, so a
 `remoteFlake` can be
 `git+ssh://config-vault-nube.qube/qixos-community?ref=refs/qixos/live&dir=...`. No key
 and no secret: for a `.qube` host git's ssh command runs qrexec instead of ssh.
