@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.3.0
 
 ### The dev-nube profile sets no git identity
 `profiles.dev-nube` no longer sets git's `user.name` and `user.email`, so a nube on

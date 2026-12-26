@@ -41,7 +41,7 @@
       # one nixpkgs. Change it when that lock moves.
       nixpkgs = "https://releases.nixos.org/nixos/26.11/nixos-26.11.743.3fa8acbc070d/nixexprs.tar.zst";
       # QIXCORE=... ./to-test-admin points this at the core it ships.
-      qixCore = { url = "git+https://github.com/originalposter/qixos?ref=unstable"; };
+      qixCore = { url = "git+https://github.com/originalposter/qixos?ref=refs/tags/v0.3.0"; };
       community = { path = "../../.."; };
     };
   in {

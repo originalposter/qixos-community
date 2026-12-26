@@ -5,7 +5,7 @@
   outputs = { ... }:
   let
   suffix = "-nube";
-  branch = "unstable";
+  branch = "refs/tags/v0.3.0";
 
   # qixosConfigurations describes the qubes part of the qixOS configuration.
   # It contains a set of nix qubes (nubes) clusters. Each cluster contains
@@ -30,7 +30,7 @@
       # What every cluster's nubes are built from. A cluster adds what only it needs.
       inputs = {
         nixpkgs = "nixpkgs/nixos-26.11";
-        qixCore = "git+https://github.com/originalposter/qixos?ref=unstable";
+        qixCore = "git+https://github.com/originalposter/qixos?ref=refs/tags/v0.3.0";
         community = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op";
       };
       # The config vault's working tree, read again on every switch.
@@ -271,7 +271,7 @@
       #  };
 
       #  remoteFlake = {
-      #    url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.2.0&dir=users/op/nubes/standalones/qixos-admin";
+      #    url = "git+https://github.com/originalposter/qixos-community?ref=refs/tags/v0.3.0&dir=users/op/nubes/standalones/qixos-admin";
       #    output = "qixosStandaloneConfigurations.default";
       #  };
       #};

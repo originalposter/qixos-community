@@ -6,12 +6,12 @@
   let
     prefix = "";
     suffix = "-nube";
-    branch = "unstable";
+    branch = "refs/tags/v0.3.0";
     adminName = "qixos-admin";
     # What every cluster's nubes are built from. A cluster adds what only it needs.
     inputs = {
       nixpkgs = "nixpkgs/nixos-26.11";
-      qixCore = "git+https://github.com/originalposter/qixos?ref=unstable";
+      qixCore = "git+https://github.com/originalposter/qixos?ref=refs/tags/v0.3.0";
       community = "git+https://github.com/originalposter/qixos-community?ref=${branch}&dir=users/op";
     };
     # This checkout, sent to the template on every switch.
