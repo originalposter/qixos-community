@@ -14,7 +14,7 @@
     };
 
     qixCore = {
-      url = "git+https://github.com/originalposter/qixos?ref=unstable";
+      url = "git+https://github.com/originalposter/qixos?ref=refs/tags/v0.3.0";
     };
   };
 
